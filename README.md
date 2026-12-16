@@ -4,12 +4,16 @@ Simulador de análise de currículo com **transparência algorítmica**. A pesso
 currículo, cola a vaga e recebe:
 
 - uma **nota geral** (`N/100`) em destaque, com barra de progresso segmentada;
-- notas por **categoria** (Conteúdo, Estrutura e Design), cada uma com justificativa;
+- notas por **categoria** (Conteúdo, Estrutura e Design), cada uma com uma linha que explica a nota (por exemplo,
+  "7 de 8 critérios cumpridos. A melhorar: ...");
 - para **cada requisito da vaga**: status, trecho do currículo que o sustenta, a dedução lógica entre os dois e
   uma explicação em linguagem simples. Exemplo: "licenciatura concluída" cumpre "licenciatura em curso".
 
-A interface é em rosa e roxo, com corações e a fonte Tropi Land nos títulos. O texto original é em português do
-Brasil, com tradução opcional para inglês e espanhol pelas bandeirinhas (BR, US e ES).
+A interface é sóbria: fundo creme, texto carvão, um único acento em azul petróleo e as fontes Inter (texto) e
+Source Serif 4 (títulos e notas), sem decoração nem ícones. O resultado cabe na largura da tela: um painel com a nota
+geral e as três categorias lado a lado e, logo abaixo, os requisitos numa tabela compacta, em que cada linha abre
+para mostrar a evidência e a justificativa completa. Há um layout próprio para celular. O texto original é em
+português do Brasil, com tradução opcional para inglês e espanhol pelas siglas PT, EN e ES no topo.
 
 ## Passo a passo para rodar
 
@@ -59,9 +63,12 @@ O navegador abre em <http://localhost:8501>. Para parar, use `Ctrl+C` no termina
 1. Cole o **texto da vaga** (com os requisitos).
 2. Escolha **Colar o texto** ou **Enviar um PDF** para o currículo (até 10 páginas e 5 MB, com texto selecionável).
 3. Leia o aviso de privacidade e clique em **Analisar**.
-4. Veja a nota geral, as categorias e, em cada requisito, o trecho do currículo e a explicação.
-5. Troque o idioma pelas bandeirinhas PT, EN e ES no topo. A nota não muda, só os textos.
-6. Use **Nova análise** para começar de novo.
+4. Veja no topo a nota geral e as categorias, cada uma com a linha que explica a nota.
+5. Na aba **Requisitos**, filtre por status e clique numa linha para ver o trecho do currículo, a relação e a
+   justificativa completa. As abas **Categorias**, **Como melhorar** e **Como calculamos** trazem o detalhamento
+   dos critérios, as sugestões e as regras da nota.
+6. Troque o idioma pelas siglas PT, EN e ES no topo. A nota não muda, só os textos.
+7. Use **Nova análise** para começar de novo.
 
 ### Sem chave (demonstração)
 
@@ -125,23 +132,59 @@ src/ats/domain/           # modelos (pydantic) e erros
 src/ats/ingest/           # texto colado, PDF e chunking
 src/ats/analysis/         # LLM (Gemini), requisitos, julgamento, notas (rubrica), tradução, pipeline
 src/ats/i18n/             # textos em pt_BR, en e es
-src/ats/ui/               # tema (tokens de cor), barra de progresso, corações, seletor de idioma, telas
-static/                   # fontes (Tropi Land, Lora) e bandeiras em SVG
+src/ats/ui/               # tokens de cor e fonte, tema, modelos de apresentação e componentes das telas
+static/fonts/             # Inter e Source Serif 4 (SIL OFL)
 specs/                    # especificação, plano, tarefas e contratos (Spec Kit)
+docs/prints/              # capturas de tela usadas neste README
 ```
+
+## Especificação (Spec Driven Development)
+
+O projeto foi desenvolvido com o [GitHub Spec Kit](https://github.com/github/spec-kit): cada mudança passa por
+constituição, especificação, plano, tarefas e implementação, nessa ordem.
+
+| Artefato | O que define |
+|---|---|
+| [Constituição](.specify/memory/constitution.md) (v2.1.0) | princípios do projeto: transparência algorítmica, explicabilidade, identidade visual sóbria e clareza da interface |
+| [001 - Simulador de análise de currículo](specs/001-simulador-analise-curriculo/spec.md) | entradas, análise semântica, nota, explicações, idiomas e privacidade |
+| [002 - Redesign da interface](specs/002-redesign-interface/spec.md) | identidade sóbria, resultado condensado, layout para celular; substitui a parte de interface da 001 |
+
+Cada pasta em `specs/` traz também o plano (`plan.md`), as decisões (`research.md`), os contratos
+(`contracts/`), as tarefas (`tasks.md`) e o roteiro de validação (`quickstart.md`). No redesign, a tela de resultado
+do par de referência caiu de 6.647 px para 1.625 px de altura em 1366×768 (medidas em
+[quickstart.md](specs/002-redesign-interface/quickstart.md)).
 
 ## Licenças e créditos
 
-- **Tropi Land** (`font/tropi_land.zip`): versão *Demo* da HansCo Studio, com licença de uso pessoal. Serve para
-  este trabalho acadêmico não publicado. Se o projeto for publicado, adquira a licença adequada.
+- **Inter** e **Source Serif 4**: SIL Open Font License (`static/fonts/Inter-OFL.txt` e
+  `static/fonts/SourceSerif4-OFL.txt`).
 - **PyMuPDF**: AGPL-3.0. Adequado a um trabalho acadêmico não publicado. Para publicar, troque por `pdfplumber` (MIT).
-- **Lora**: SIL Open Font License (`static/fonts/Lora-OFL.txt`).
-- Bandeiras em SVG desenhadas para este projeto.
+- **Tropi Land** (`font/tropi_land.zip`): usada na primeira versão da interface e não mais carregada pelo app. Era a
+  versão *Demo* da HansCo Studio, com licença de uso pessoal.
 
 ***
 ## Walkthrough
-![print1](https://i.imgur.com/gaOulSP.png)
-![print2](https://i.imgur.com/8XGlVv6.png)
-![print3](https://i.imgur.com/cHS3rNi.png)
-![print4](https://i.imgur.com/O42pbrE.png)
-![print5](https://i.imgur.com/26LGGB6.png)
+
+Análise de exemplo com uma vaga de Analista de Dados (15 requisitos) e o currículo de
+`tests/fixtures/resume_15_req.txt`.
+
+**Entrada.** Texto da vaga e currículo colado ou em PDF; idioma no topo.
+
+![Tela de entrada](docs/prints/desktop-entrada.png)
+
+**Resultado.** Nota geral e categorias lado a lado, cada uma com a linha que explica a nota; abaixo, a tabela de
+requisitos com filtro por status.
+
+![Tela de resultado](docs/prints/desktop-resultado.png)
+
+**Requisitos.** Cada linha abre no lugar e mostra o trecho do currículo, a relação com o requisito e a justificativa
+completa.
+
+![Requisitos com detalhes abertos](docs/prints/desktop-requisitos.png)
+
+**Celular.** Cabeçalho numa linha, categorias em lista e requisitos em blocos.
+
+<p>
+  <img src="docs/prints/celular-resultado.png" alt="Resultado no celular" width="300">
+  <img src="docs/prints/celular-requisitos.png" alt="Requisitos no celular" width="300">
+</p>

@@ -1,5 +1,8 @@
 # Contrato: interface (Streamlit)
 
+> **Substituído (2026-12-16)** pelo [contrato de interface da feature 002](../../002-redesign-interface/contracts/ui-contract.md).
+> Mantido aqui como registro da primeira versão.
+
 Uma página com três estágios (`input`, `analyzing`, `result`) mais um estado de erro. Todos os textos vêm de
 `t("chave")`. O layout é responsivo e as decorações são `aria-hidden`.
 
