@@ -25,13 +25,6 @@ from ats.ui.view_models import (
 
 FILTER_OPTIONS = ("all", "atendido", "parcial", "nao_atendido")
 FILTER_KEY = "req_filter"
-# Ícones Material do Streamlit: aparecem iguais nos três status e vêm sempre com o rótulo em texto
-FILTER_ICONS = {
-    "all": "",
-    "atendido": ":material/check_circle: ",
-    "parcial": ":material/contrast: ",
-    "nao_atendido": ":material/cancel: ",
-}
 
 
 def resolve_hint(
@@ -60,7 +53,7 @@ def _requirements_tab(result: AnalysisResult, lang: str, translations: Mapping[s
     choice = st.segmented_control(
         t("filter.label", lang),
         options=FILTER_OPTIONS,
-        format_func=lambda key: FILTER_ICONS[key] + t(f"filter.{key}", lang, count=counts.get(key)),
+        format_func=lambda key: t(f"filter.{key}", lang, count=counts.get(key)),
         key=FILTER_KEY,
         selection_mode="single",
         label_visibility="collapsed",
@@ -70,12 +63,6 @@ def _requirements_tab(result: AnalysisResult, lang: str, translations: Mapping[s
         st.markdown(render_requirement_rows(shown, lang), unsafe_allow_html=True)
     else:
         st.caption(t("filter.empty", lang))
-
-
-def _criterion_mark(earned: float, maximum: float) -> str:
-    if earned >= maximum:
-        return "✔"
-    return "◐" if earned > 0 else "✖"
 
 
 def _categories_tab(result: AnalysisResult, lang: str) -> None:
@@ -92,14 +79,13 @@ def _categories_tab(result: AnalysisResult, lang: str) -> None:
                 continue
             lines = []
             for criterion in category.criteria:
-                mark = _criterion_mark(criterion.points_earned, criterion.points_max)
                 points = t(
                     "rubric.points",
                     lang,
                     earned=number(criterion.points_earned, lang),
                     max=number(criterion.points_max, lang),
                 )
-                lines.append(f"- {mark} **{points}**: {explain_criterion(criterion, lang)}")
+                lines.append(f"- **{points}**: {explain_criterion(criterion, lang)}")
             st.markdown("\n".join(lines))
 
 

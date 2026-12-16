@@ -63,39 +63,25 @@ textarea:focus-visible, input:focus-visible, [role="radio"]:focus-visible, a:foc
   outline-offset: 2px;
 }}
 
-/* Cabeçalho */
-.ats-hero {{ margin-bottom: 0.75rem; }}
-.ats-hero h1 {{ margin: 0; font-size: 1.9rem; font-weight: 600; }}
-.ats-hero p {{ margin: 0.15rem 0 0 0; color: var(--ink-muted); }}
-
-/* Cartões e textos de apoio */
-.ats-card {{
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 0.9rem 1.1rem;
-  margin: 0.5rem 0;
+/* Cabeçalho: nome do app e idiomas numa linha */
+.st-key-ats_header {{ flex-wrap: nowrap !important; gap: 0.5rem; }}
+.ats-title {{
+  font-family: var(--font-display); font-size: 1.75rem; font-weight: 600; line-height: 1.2; color: var(--ink);
 }}
-.ats-card h4 {{ margin: 0 0 0.4rem 0; font-size: 1.05rem; }}
+.ats-subtitle {{ margin: -0.5rem 0 0.75rem 0; color: var(--ink-muted); }}
+[class*="st-key-lang_"] button {{ padding: 0 0.35rem; min-height: 2rem; color: var(--ink); }}
+[class*="st-key-lang_"] button p {{ font-weight: 500; letter-spacing: 0.04em; }}
+
+/* Textos de apoio */
 .ats-quote {{
-  border-left: 3px solid var(--line-strong);
-  background: var(--surface-alt);
-  padding: 0.35rem 0.75rem;
+  border-left: 2px solid var(--line-strong);
+  padding: 0.2rem 0.75rem;
   margin: 0.35rem 0;
 }}
-.ats-badge {{
-  display: inline-block; border-radius: 3px; padding: 0.05rem 0.5rem; margin-right: 0.35rem;
-  font-size: 0.8rem; font-weight: 600; border: 1px solid var(--line-strong); color: var(--ink);
-  background: var(--surface);
-}}
-.ats-badge.status-atendido {{ background: var(--ink); color: var(--surface); border-color: var(--ink); }}
-.ats-badge.status-parcial {{ border: 1px solid var(--ink); }}
-.ats-badge.status-nao_atendido {{ border: 1px dashed var(--ink); }}
 .ats-note {{ font-size: 0.9rem; color: var(--ink-muted); }}
 
 /* Destaque da pontuação */
-.ats-overall {{ text-align: left; }}
-.ats-overall .ats-score, .ats-score {{
+.ats-score {{
   font-family: var(--font-display); font-size: 2.6rem; font-weight: 600; color: var(--ink); line-height: 1.1;
 }}
 
@@ -105,28 +91,18 @@ textarea:focus-visible, input:focus-visible, [role="radio"]:focus-visible, a:foc
 .ats-bar-label {{ font-weight: 600; color: var(--ink); }}
 .ats-bar-value {{ font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; color: var(--ink); }}
 .ats-bar {{ display: flex; gap: 2px; margin: 0.25rem 0; }}
-.ats-seg {{ flex: 1 1 0; min-width: 0; height: 10px; border-radius: 2px; background: var(--bar-track); }}
+.ats-seg {{ flex: 1 1 0; min-width: 0; height: 8px; border-radius: 1px; background: var(--bar-track); }}
 
-/* Seletor de idioma */
-[class*="st-key-lang_"] button p {{ font-weight: 600; }}
-.ats-flag-wrap {{ display: flex; justify-content: center; align-items: flex-end; min-height: 22px; }}
-.ats-flag {{ display: block; width: 28px; height: 19px; border-radius: 2px; border: 1px solid var(--line); }}
-
-/* Painel-resumo: grade com quatro cartões da mesma altura */
+/* Painel-resumo editorial: números grandes, filetes e divisórias, sem cartões */
 .ats-summary {{
-  display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 0.75rem; align-items: stretch;
-  margin: 0.25rem 0 0.5rem;
+  display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line);
+  margin: 0.25rem 0 0.75rem;
 }}
-.ats-summary-card {{
-  height: 100%;
-  box-sizing: border-box;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 0.85rem 1rem 0.9rem;
-}}
+.ats-summary-cell {{ padding: 0.8rem 1.25rem 0.9rem; border-left: 1px solid var(--line); }}
+.ats-summary-cell:first-child {{ padding-left: 0; border-left: none; }}
 .ats-summary-head {{ display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }}
-.ats-summary-name {{ font-weight: 600; font-size: 0.95rem; color: var(--ink); }}
+.ats-summary-name {{ font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); }}
 .ats-summary-weight {{ font-size: 0.8rem; color: var(--ink-muted); }}
 .ats-category-score {{
   font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; line-height: 1.2; color: var(--ink);
@@ -137,19 +113,23 @@ textarea:focus-visible, input:focus-visible, [role="radio"]:focus-visible, a:foc
 [data-baseweb="tab-list"] {{ border-bottom: 1px solid var(--line); }}
 [data-baseweb="tab"] p {{ font-weight: 600; }}
 
-/* Linhas de requisito (elemento details) */
-.ats-rows {{ border-top: 1px solid var(--line); }}
-.ats-row {{ border-bottom: 1px solid var(--line); background: var(--surface); }}
-.ats-row > summary {{
-  list-style: none; cursor: pointer;
-  display: grid; grid-template-columns: 1rem 11rem 6rem minmax(0, 1.3fr) minmax(0, 2fr);
-  align-items: baseline; gap: 0.75rem; padding: 0.55rem 0.75rem;
+/* Tabela de requisitos (cada linha é um elemento details) */
+.ats-rows-head, .ats-row > summary {{
+  display: grid; grid-template-columns: 1rem 10rem 6.5rem minmax(0, 1.3fr) minmax(0, 2fr);
+  gap: 0.75rem; padding: 0.55rem 0.5rem;
 }}
+.ats-rows-head {{
+  border-bottom: 1px solid var(--ink);
+  font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted);
+}}
+.ats-row {{ border-bottom: 1px solid var(--line); }}
+.ats-row > summary {{ list-style: none; cursor: pointer; align-items: baseline; }}
 .ats-row > summary::-webkit-details-marker {{ display: none; }}
-.ats-row > summary::before {{ content: "▸"; color: var(--ink-muted); }}
-.ats-row[open] > summary::before {{ content: "▾"; }}
+.ats-row > summary::before {{ content: "+"; color: var(--ink-muted); }}
+.ats-row[open] > summary::before {{ content: "−"; }}
 .ats-row > summary:hover {{ background: var(--surface-alt); }}
-.ats-row-status {{ justify-self: start; white-space: nowrap; }}
+.ats-row-status {{ font-size: 0.9rem; }}
+.ats-row.status-atendido .ats-row-status {{ font-weight: 700; }}
 .ats-row-kind {{ font-size: 0.85rem; color: var(--ink-muted); }}
 .ats-row-text {{ font-weight: 600; }}
 .ats-row-short {{
@@ -157,19 +137,38 @@ textarea:focus-visible, input:focus-visible, [role="radio"]:focus-visible, a:foc
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }}
 .ats-row[open] .ats-row-short {{ -webkit-line-clamp: unset; }}
-.ats-row-body {{ padding: 0.1rem 0.75rem 0.8rem 2.5rem; background: var(--surface); }}
+.ats-row-body {{ padding: 0.1rem 0.5rem 0.8rem 1.75rem; }}
 .ats-row-body p {{ margin: 0.3rem 0; }}
 .ats-row-label {{ font-size: 0.85rem; font-weight: 600; color: var(--ink-muted); }}
 
+/* Telas médias: painel em lista */
 @media (max-width: 900px) {{
-  .ats-summary {{ grid-template-columns: 1fr 1fr; }}
-}}
-@media (max-width: 640px) {{
   .ats-summary {{ grid-template-columns: 1fr; }}
-  .ats-hero h1 {{ font-size: 1.5rem; }}
-  .ats-score {{ font-size: 2.1rem; }}
-  .block-container {{ padding-left: 1rem; padding-right: 1rem; }}
-  .ats-row > summary {{ grid-template-columns: 1rem auto 1fr; row-gap: 0.25rem; }}
+  .ats-summary-cell {{ padding: 0.7rem 0; border-left: none; border-top: 1px solid var(--line); }}
+  .ats-summary-cell:first-child {{ border-top: none; }}
+  .ats-summary-cell:not(:first-child) {{
+    display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; align-items: baseline;
+  }}
+  .ats-summary-cell:not(:first-child) .ats-bar-wrap,
+  .ats-summary-cell:not(:first-child) .ats-summary-line {{ grid-column: 1 / -1; }}
+  .ats-summary-cell:not(:first-child) .ats-category-score {{ font-size: 1.35rem; }}
+}}
+
+/* Celular (FR-024 da feature 002) */
+@media (max-width: 640px) {{
+  .block-container {{ padding-left: 1rem; padding-right: 1rem; padding-top: 2.5rem; }}
+  .ats-title {{ font-size: 1.3rem; }}
+  .ats-subtitle {{ margin-top: -0.75rem; font-size: 0.9rem; }}
+  .ats-score {{ font-size: 2.2rem; }}
+  [data-baseweb="tab-list"] {{ overflow-x: auto; flex-wrap: nowrap; }}
+  [data-baseweb="tab"], [role="tab"] {{ white-space: nowrap; min-height: 44px; }}
+  .st-key-req_filter [data-testid="stButtonGroup"] > div {{ flex-wrap: wrap; row-gap: 0.4rem; }}
+  .st-key-req_filter button {{ flex-shrink: 0; min-height: 44px; }}
+  [data-testid^="stBaseButton"], [class*="st-key-lang_"] button {{ min-height: 44px; }}
+  .ats-rows-head {{ display: none; }}
+  .ats-row > summary {{
+    grid-template-columns: 1rem auto 1fr; row-gap: 0.2rem; min-height: 44px; padding: 0.7rem 0.25rem;
+  }}
   .ats-row-text, .ats-row-short {{ grid-column: 2 / -1; }}
   .ats-row-body {{ padding-left: 1.5rem; }}
 }}

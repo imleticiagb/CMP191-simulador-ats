@@ -73,7 +73,7 @@ def test_non_pdf_file_is_refused_with_a_gentle_message(app):
     at = app()
     at.file_uploader[0].set_value(("cv.docx", b"PK\x03\x04conteudo", "application/octet-stream")).run()
     assert not at.exception
-    assert any("Só conseguimos ler arquivos PDF" in e.value for e in at.error)
+    assert any("Só são aceitos arquivos PDF" in e.value for e in at.error)
 
 
 def test_unreadable_pdf_suggests_pasting_the_text(app):

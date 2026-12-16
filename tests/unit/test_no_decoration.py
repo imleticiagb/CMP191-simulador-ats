@@ -13,6 +13,8 @@ from ats.ui.view_models import CategorySummary, RequirementRow
 
 ROOT = Path(__file__).parent.parent.parent
 HEART_MARKS = ["♥", "❤", "💗", "💖", "💕", "♡", "ats-heart", "heart"]
+# Revisão de 2026-12-16 (spec FR-016, FR-019): sem ícones de status, selos preenchidos nem bandeiras
+AI_LOOK_MARKS = ["✔", "◐", "✖", "ats-badge status-", "ats-flag", "<img"]
 
 
 def _row() -> RequirementRow:
@@ -49,9 +51,22 @@ def has_decoration(text: str) -> list[str]:
     return [mark for mark in HEART_MARKS if mark in lower]
 
 
+def has_ai_look(text: str) -> list[str]:
+    return [mark for mark in AI_LOOK_MARKS if mark in text]
+
+
 def test_generated_html_and_css_have_no_hearts():
     for piece in _generated_pieces():
         assert not has_decoration(piece), has_decoration(piece)
+
+
+def test_generated_html_has_no_status_icons_badges_or_flags():
+    for piece in _generated_pieces()[1:]:  # o CSS fica de fora: ele pode citar seletores
+        assert not has_ai_look(piece), has_ai_look(piece)
+
+
+def test_flag_images_are_gone():
+    assert not (ROOT / "static" / "flags").exists()
 
 
 def test_hearts_module_is_gone():

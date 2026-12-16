@@ -80,10 +80,13 @@ def load_pdf(uploaded) -> PdfContent:
 
 
 def header() -> None:
-    st.markdown(
-        f'<div class="ats-hero"><h1>{t("app.title")}</h1><p>{t("app.subtitle")}</p></div>',
-        unsafe_allow_html=True,
-    )
+    """Nome do app e idiomas na mesma linha (também no celular); subtítulo abaixo."""
+    with st.container(
+        horizontal=True, vertical_alignment="center", horizontal_alignment="distribute", key="ats_header"
+    ):
+        st.markdown(f'<div class="ats-title">{t("app.title")}</div>', unsafe_allow_html=True, width="content")
+        render_language_picker()
+    st.markdown(f'<p class="ats-subtitle">{t("app.subtitle")}</p>', unsafe_allow_html=True)
 
 
 def run_analysis() -> None:
@@ -139,7 +142,7 @@ def mode_picker() -> None:
         active = st.session_state["active_input"] == mode
         label = t(f"input.resume.mode.{mode}")
         column.button(
-            f"✓ {label}" if active else label,
+            label,
             key=f"mode_{mode}",
             on_click=set_mode,
             args=(mode,),
@@ -218,7 +221,6 @@ def result_stage() -> None:
 init_state()
 keep_input_state()
 inject_base_css()
-render_language_picker()
 header()
 if st.session_state["stage"] == "result":
     result_stage()

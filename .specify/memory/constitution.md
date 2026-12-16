@@ -1,30 +1,14 @@
 <!--
 Sync Impact Report
-- Version change: 1.2.0 → 2.0.0
-- Bump rationale: MAJOR. Os Princípios III e IV foram redefinidos de forma incompatível: a
-  identidade em rosa e roxo e a estética fofa com corações passam a ser proibidas, e uma interface
-  rosa e fofa que cumpria a versão 1.2.0 deixa de cumprir a 2.0.0.
-- Modified principles:
-  - III. Paleta Estrita em Rosa e Roxo → III. Identidade Visual Sóbria e Profissional
-    (neutros preto, branco, creme e cinzas quentes, com no máximo uma cor de acento sóbria;
-    exceções da barra de pontuação e das bandeiras mantidas, a barra agora em tons sóbrios).
-  - IV. Estética Fofa e Acolhedora → IV. Clareza, Densidade e Intuitividade
-    (sem decoração; tipografia séria; resultado condensado e visível sem rolagem longa;
-    tom respeitoso e construtivo, mas profissional e direto).
-- Added sections: nenhuma
-- Removed sections: nenhuma (regra da fonte "Tropi Land" removida das Restrições de Interface)
-- Modified sections:
-  - Restrições de Interface e Conteúdo: sem "Tropi Land"; regra de decorativos trocada por regra
-    geral de acessibilidade; justificativas visíveis sem rolagem extensa.
-  - Fluxo de Desenvolvimento e Verificação: referência aos Princípios III e IV atualizada.
-- Artefatos dependentes:
-  - specs/001-simulador-analise-curriculo: US4, FR-021 a FR-026 e contracts/ui-contract.md
-    (tokens rosa/roxo, Tropi Land, corações) ficam superados pela feature 002 de redesign de
-    interface, a especificar em seguida. As demais regras da 001 (análise, nota, i18n,
-    privacidade) continuam valendo.
-  - .specify/templates/*: nenhuma mudança necessária (leem a constituição em tempo de execução).
-- Deferred / TODOs: especificar a feature 002 (redesign de interface) e marcar na 001 os FRs
-  superados.
+- Version change: 2.0.0 → 2.1.0
+- Bump rationale: MINOR. Remove a exceção 2 do Princípio III (cores próprias das bandeiras) e troca,
+  nas Restrições de Interface, a escolha de idioma por bandeirinhas pela escolha por siglas em texto
+  (PT, EN, ES). Nenhum princípio foi redefinido; a regra de cores só ficou mais restrita.
+- Modified principles: III. Identidade Visual Sóbria e Profissional (só a lista de exceções).
+- Modified sections: Restrições de Interface e Conteúdo (seletor de idioma em texto).
+- Artefatos dependentes: specs/002-redesign-interface (spec FR-016, FR-019, FR-024; contrato de UI;
+  tasks) atualizados na mesma revisão; FR-028 da 001 (bandeiras) fica substituído pelo FR-019 da 002.
+- Deferred / TODOs: nenhum.
 -->
 
 # Simulador de ATS Constitution
@@ -79,16 +63,13 @@ só pela cor; MAY usar variações discretas de tom para reforço. As cores MUST
 combinação de texto e fundo MUST atingir no mínimo o contraste WCAG 2.1 AA (4,5:1 para texto
 normal, 3:1 para texto grande e elementos gráficos).
 
-Exceções (as únicas permitidas; qualquer outra cor fora da paleta continua proibida e só pode
+Exceção (a única permitida; qualquer outra cor fora da paleta continua proibida e só pode
 ser admitida por emenda desta constituição):
 
 1. **Escala de dados da barra de pontuação.** A barra de pontuação MAY usar uma escala de uma
    única matiz sóbria, do tom claro (nota baixa) ao escuro (nota alta), definida no design. Essa
    escala é de dados, não de identidade, e MUST NOT ser usada em nenhum outro elemento. A barra
    MUST vir sempre acompanhada do valor numérico, e a informação MUST NOT depender só da cor.
-2. **Bandeiras do seletor de idioma.** As bandeiras do Brasil, dos Estados Unidos e da Espanha
-   MAY manter suas cores próprias, como símbolos informativos. Cada bandeira MUST ter nome de
-   idioma acessível e indicação de qual está ativa que não dependa só da cor.
 
 Racional: o simulador é uma ferramenta de apoio a decisões profissionais e precisa transmitir
 seriedade e confiança. Uma paleta neutra e restrita tira o foco da decoração e o põe no
@@ -117,8 +98,8 @@ tornava o processo agradável.
 
 - O português do Brasil é o idioma original e padrão de todo texto voltado à pessoa usuária, e
   todo texto MUST existir em português do Brasil.
-- Traduções opcionais para inglês e espanhol são permitidas, escolhidas por bandeirinhas (Brasil,
-  Estados Unidos e Espanha). A tradução MUST NOT alterar a pontuação, o status dos requisitos
+- Traduções opcionais para inglês e espanhol são permitidas, escolhidas por siglas em texto (PT, EN
+  e ES), sem bandeiras. A tradução MUST NOT alterar a pontuação, o status dos requisitos
   nem o resultado da análise.
 - Fontes MUST ter licença compatível com o uso do projeto (por exemplo, SIL Open Font License)
   e MUST ter alternativas definidas para quando não carregarem.
@@ -156,4 +137,4 @@ Política de versionamento (semântico):
 Revisão de conformidade: toda revisão de especificação, plano e implementação MUST verificar a
 aderência aos princípios acima. Complexidade ou desvios MUST ser justificados por escrito.
 
-**Version**: 2.0.0 | **Ratified**: 2026-09-19 | **Last Amended**: 2026-12-16
+**Version**: 2.1.0 | **Ratified**: 2026-09-19 | **Last Amended**: 2026-12-16

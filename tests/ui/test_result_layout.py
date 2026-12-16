@@ -32,12 +32,12 @@ def result_15(read_fixture):
     return at
 
 
-def test_summary_panel_has_four_cards_before_the_tabs(result_15):
+def test_summary_panel_has_four_cells_before_the_tabs(result_15):
     md = _markdown(result_15)
-    assert md.count('class="ats-summary-card') == 4
-    first_card = md.index('class="ats-summary-card')
+    assert md.count('class="ats-summary-cell') == 4
+    first_cell = md.index('class="ats-summary-cell')
     first_row = md.index('<details class="ats-row')
-    assert first_card < first_row, "o painel vem antes da lista de requisitos"
+    assert first_cell < first_row, "o painel vem antes da lista de requisitos"
 
 
 def test_category_cards_show_a_result_based_summary_line(result_15):
@@ -86,7 +86,7 @@ def test_new_analysis_button_comes_before_the_panel(result_15):
     for node in _walk(result_15.main):
         if getattr(node, "key", None) == "new_analysis":
             order.append("button")
-        if 'class="ats-summary-card' in str(getattr(node, "value", "")):
+        if 'class="ats-summary-cell' in str(getattr(node, "value", "")):
             order.append("panel")
     assert order.index("button") < order.index("panel")
 

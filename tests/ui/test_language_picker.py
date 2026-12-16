@@ -41,7 +41,7 @@ def _switch(at: AppTest, code: str) -> AppTest:
     return at
 
 
-def test_default_is_portuguese_and_the_picker_shows_the_three_flags(app):
+def test_default_is_portuguese_and_the_picker_shows_three_text_codes(app):
     at = app()
     assert at.session_state["ui_language"] == "pt_BR"
     assert [b.key for b in at.button if b.key and b.key.startswith("lang_")] == [
@@ -50,11 +50,12 @@ def test_default_is_portuguese_and_the_picker_shows_the_three_flags(app):
         "lang_es",
     ]
     md = "\n".join(m.value for m in at.markdown)
-    assert md.count('class="ats-flag"') == 3
-    for name in ("Português (Brasil)", "English", "Español"):
-        assert f'alt="{name}"' in md
-    assert at.button(key="lang_pt_BR").label == "PT ✓"
-    assert at.button(key="lang_en").label == "EN"
+    assert "ats-flag" not in md and "<img" not in md, "sem bandeiras (FR-019 da feature 002)"
+    labels = [at.button(key=f"lang_{c}").label for c in ("pt_BR", "en", "es")]
+    assert labels == ["PT", "EN", "ES"]
+    helps = [at.button(key=f"lang_{c}").help for c in ("pt_BR", "en", "es")]
+    assert helps == ["Português (Brasil)", "English", "Español"]
+    assert ".st-key-lang_pt_BR" in md, "a sigla ativa é marcada por CSS (negrito e sublinhado)"
 
 
 @pytest.mark.parametrize(
@@ -66,7 +67,9 @@ def test_switching_translates_the_whole_input_screen(app, code, submit, title):
     text = _all_text(at)
     assert submit in text and title in text
     assert "Analisar" not in text and "Texto da vaga" not in text
-    assert at.button(key=f"lang_{code}").label.endswith("✓")
+    assert at.session_state["ui_language"] == code
+    md = "\n".join(m.value for m in at.markdown)
+    assert f".st-key-lang_{code}" in md and ".st-key-lang_pt_BR" not in md
 
 
 def test_switching_keeps_what_was_typed(app, read_fixture):

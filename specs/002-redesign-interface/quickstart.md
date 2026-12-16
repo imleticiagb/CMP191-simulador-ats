@@ -40,6 +40,17 @@ Necessário para SC-003. Na interface da 001, com o par de 15 requisitos (`job_1
 
 Medidas feitas depois da US1 (MVP). EN e ES, teclado e zoom de 200% ficam para a fase de polimento.
 
+Depois da revisão da prévia (Phase 5b, layout editorial, sem ícones nem bandeiras):
+
+| Medida | Meta | Valor | Data |
+|---|---|---|---|
+| 1366×768: fim do painel-resumo | ≤ 768 px | 426 px | 2026-12-16 |
+| 1366×768: altura de `stMain` no resultado | ≤ 3323 px | 1625 px (24%) | 2026-12-16 |
+| 375×812: altura do cabeçalho (nome + PT EN ES numa linha) | uma linha | 44 px | 2026-12-16 |
+| 375×812: fim da nota geral | ≤ 812 px | 386 px | 2026-12-16 |
+| 375×812: controles do app com menos de 44 px | nenhum | nenhum (só a seta de rolar abas, do próprio Streamlit, tem 40 px) | 2026-12-16 |
+| 375×812: rolagem horizontal | nenhuma | nenhuma | 2026-12-16 |
+
 ## Executar
 
 ```bash

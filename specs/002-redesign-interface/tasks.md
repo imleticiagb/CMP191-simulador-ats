@@ -134,6 +134,21 @@ Projeto único: `app.py`, `src/ats/` e `tests/` na raiz. **Não alterar** `src/a
 
 ---
 
+## Phase 5b: Revisão da prévia do MVP (2026-12-16)
+
+**Purpose**: aplicar as decisões da sessão de Clarifications de 2026-12-16 (spec FR-001, FR-004, FR-016, FR-018 a FR-020, FR-024; SC-010, SC-011; constituição 2.1.0). Feita antes da US2 por pedido da pessoa usuária; toca arquivos da US1 e parte da T027.
+
+- [X] T042 Atualizar os testes para a revisão: `tests/unit/test_requirement_row.py` (status só em texto, sem `ats-row-icon`, sem `ats-badge`; cabeçalho de colunas `row.head.*` em `render_requirement_rows`; "Dedução incerta" como texto em itálico); `tests/unit/test_no_decoration.py` (nenhum HTML gerado tem `✔`, `◐`, `✖`, `ats-badge status-`, `ats-flag` ou `<img`); `tests/ui/test_language_picker.py` (botões `lang_*` com rótulos PT, EN e ES sem "✓"; nenhuma `ats-flag` no markdown; o idioma ativo continua em `ui_language`); `tests/ui/test_result_layout.py` (filtro sem ícones; painel sem cartões com borda, classe `ats-summary-cell`); apagar `tests/unit/test_flags.py`
+- [X] T043 Reescrever `src/ats/ui/components/language_picker.py`: três `st.button(type="tertiary")` com chaves `lang_pt_BR`, `lang_en`, `lang_es`, rótulos PT, EN e ES, `help=language_name(code)`, num `st.container(horizontal=True)`; CSS do idioma ativo (negrito e sublinhado) gerado por `active_language_css(code)` a partir da classe `st-key-lang_{code}`; apagar `static/flags/` e as classes `.ats-flag*` de `src/ats/ui/theme.py`
+- [X] T044 Cabeçalho numa linha em `app.py`: `st.container(horizontal=True, vertical_alignment="center")` com o nome do app à esquerda e o seletor de idioma à direita; subtítulo seco abaixo
+- [X] T045 Em `src/ats/ui/components/requirement_row.py`, tirar ícones e selos do status (só `<span class="ats-row-status">` com o rótulo), "Dedução incerta" como `<em>`, e acrescentar em `render_requirement_rows` o cabeçalho de colunas com as chaves novas `row.head.status`, `row.head.kind`, `row.head.requirement`, `row.head.justification` (três idiomas); em `src/ats/ui/components/result_view.py`, tirar `FILTER_ICONS` e as marcas ✔ ◐ ✖ da aba Categorias
+- [X] T046 Painel editorial em `src/ats/ui/components/summary_panel.py` e `src/ats/ui/theme.py`: classe `ats-summary-cell` no lugar de `ats-summary-card` (sem borda nem fundo; filete em cima e embaixo do painel e divisórias verticais entre as colunas); remover os estilos `.ats-badge` de status e `.ats-card` sem uso
+- [X] T047 Revisar o tom dos textos com voz de assistente em `src/ats/i18n/pt_BR.json`, `en.json` e `es.json` (`app.subtitle`, `error.title`, `error.pdf.invalid_format`, `error.pdf.unreadable`, `hint.add_contact`, `hint.add_section`, `progress.done`, `result.deduction`, `result.hints_none`, `result.explanation_note`, `input.only_selected`, `input.resume.mode`, `input.resume.title`, `input.pdf.received`, `input.pdf.received_one`), mantendo os trechos que os testes da 001 conferem ("colar o texto", "currículo está curto demais", "Cole o texto da vaga")
+- [X] T048 CSS de celular em `src/ats/ui/theme.py` (até 640 px, FR-024): cabeçalho numa linha; painel em lista; abas e filtro roláveis na horizontal; linhas em blocos empilhados; altura mínima de 44 px em botões, abas, opções do filtro e `summary`
+- [X] T049 Verificar no navegador em 1366×768 e 375×812 (SC-001, SC-008, SC-010, SC-011) e registrar em `specs/002-redesign-interface/quickstart.md`
+
+---
+
 ## Phase 6: Polish & Cross-Cutting Concerns
 
 **Purpose**: validação ponta a ponta, telas estreitas, teclado e documentação

@@ -8,6 +8,20 @@
 
 **Input**: User description: "Redesign completo da interface do Simulador de ATS (substitui a identidade visual da feature 001: US4, FR-021 a FR-026 e contracts/ui-contract.md; a lógica de análise, a nota, a privacidade e os três idiomas da 001 continuam iguais). Estética: limpa, simples e profissional, em preto/carvão, branco, creme e cinzas quentes, com no máximo uma cor de acento sóbria; tipografia séria; sem corações nem decoração. Problema principal hoje: o app é uma coluna estreita que empilha tudo (nota geral, três cartões de categoria com expanders, "como calculamos", sugestões e só no fim os requisitos), então é preciso rolar muito para ver as justificativas das notas. Objetivo: resultado condensado, que aproveita a largura da tela, com nota global, notas das categorias (Conteúdo, Estrutura, Design) e suas justificativas visíveis sem rolagem longa, por exemplo um painel-resumo no topo com a nota global e as categorias lado a lado, e abaixo colunas ou abas para requisitos (em lista/tabela compacta com status, tipo obrigatório/desejável e justificativa curta, com detalhe expansível), detalhamento das categorias, sugestões e "como calculamos". Tela de entrada mais intuitiva: vaga e currículo lado a lado em telas largas, ação principal evidente, indicação clara da etapa. Em telas pequenas, empilhar mantendo nota e justificativa próximas. Seguir a constituição 2.0.0 (Princípios III e IV)."
 
+## Clarifications
+
+### Session 2026-12-16 (revisão da prévia do MVP)
+
+- Q: As bandeiras do seletor de idioma ficam? → A: Não. O seletor mostra só as siglas PT, EN e ES em
+  texto, lado a lado no topo. Os três idiomas continuam.
+- Q: O que deixa a interface com "cara de IA" e deve sair? → A: (1) ícones e selos de status
+  (✔ ◐ ✖ em selos pretos), inclusive no filtro: o status passa a ser só texto; (2) textos com voz
+  de assistente ("Descubra...", "Opa", "Que tal...", "Como chegamos a isso", exclamações): passam a
+  ser secos e informativos; (3) visual de cartões com borda: o painel e a lista passam a um layout
+  editorial, com números grandes, divisórias finas e a lista de requisitos como tabela.
+- Q: Precisa de versão para celular? → A: Sim, com layout próprio para telas estreitas, não só o
+  empilhamento automático.
+
 ## Relação com a feature 001
 
 Esta feature muda **apenas a apresentação**. Tudo o que a feature 001 define sobre entradas, análise
@@ -24,7 +38,8 @@ Ficam **substituídos** por esta especificação:
 | FR-021 (paleta rosa e roxo) | FR-013 e FR-014 |
 | FR-022 (corações decorativos) | FR-016 |
 | FR-023 e FR-024 (Tropi Land e serifa) | FR-017 |
-| FR-026 (telas pequenas e decorativos) | FR-008, FR-009 e FR-021 |
+| FR-026 (telas pequenas e decorativos) | FR-008, FR-009, FR-021 e FR-024 |
+| FR-028 (bandeiras no seletor de idioma) | FR-019 |
 | SC-007, SC-008 e SC-013 (paleta, corações e Tropi Land) | SC-004 e SC-005 |
 | `contracts/ui-contract.md` (telas, tokens rosa/roxo, Tropi Land) | contrato de interface a definir no plano desta feature |
 
@@ -157,14 +172,17 @@ ausência de decoração com uma lista de verificação.
 
 - **FR-001**: O resultado MUST começar por um painel-resumo com a nota global ("N/100") e as três
   categorias, cada uma com nota, barra e justificativa curta, dispostas lado a lado em telas largas.
+  O painel MUST ter forma editorial: números grandes separados por divisórias finas, sem cartões
+  com borda.
 - **FR-002**: A justificativa curta de cada categoria MUST resumir o resultado daquela categoria
   (por exemplo, quantos critérios foram cumpridos e o principal ponto a melhorar), e não apenas
   descrever o que a categoria mede.
 - **FR-003**: Abaixo do painel-resumo, o resultado MUST oferecer as seções Requisitos, Detalhamento
   das categorias, Sugestões e Como calculamos, organizadas em abas ou colunas, com Requisitos
   visível por padrão.
-- **FR-004**: A seção Requisitos MUST mostrar cada requisito em uma linha compacta com status (ícone
-  e rótulo), tipo (obrigatório ou desejável), texto do requisito e justificativa resumida.
+- **FR-004**: A seção Requisitos MUST mostrar os requisitos como uma tabela compacta, com cabeçalho
+  de colunas em telas largas, e cada linha com status (só rótulo em texto), tipo (obrigatório ou
+  desejável), texto do requisito e justificativa resumida.
 - **FR-005**: Cada requisito MUST poder ser expandido no próprio lugar para mostrar a evidência, o
   tipo de dedução, o aviso de dedução incerta quando houver e a justificativa completa.
 - **FR-006**: A seção Requisitos MUST permitir filtrar por status e MUST mostrar a contagem de
@@ -198,22 +216,26 @@ ausência de decoração com uma lista de verificação.
   baixa) ao escuro (nota alta), sempre acompanhada do valor numérico, de modo que a nota fique clara
   sem depender da cor. Essa escala MUST NOT ser usada em nenhum outro elemento.
 - **FR-016**: A interface MUST NOT ter elementos puramente decorativos (corações, ilustrações,
-  emojis ornamentais). Ícones só MAY ser usados quando carregam informação (status, ação) e
-  sempre acompanhados de rótulo em texto.
+  emojis, bandeiras). Status de requisitos e de critérios e opções do filtro MUST ser só texto, sem
+  ícones nem selos preenchidos. O único símbolo admitido é o indicador de abrir e fechar das linhas
+  expansíveis.
 - **FR-017**: A tipografia MUST usar no máximo duas famílias de fonte profissionais, com licença
   compatível com o projeto e alternativas definidas, que cubram todos os caracteres dos três
   idiomas, e MUST ter hierarquia clara por tamanho e peso. A fonte "Tropi Land" MUST NOT ser
   usada.
-- **FR-018**: Estados de sucesso, aviso e erro MUST ser diferenciados por ícone e rótulo, e não só
+- **FR-018**: Estados de sucesso, aviso e erro MUST ser diferenciados por rótulo em texto, e não só
   pela cor.
-- **FR-019**: As bandeiras do seletor de idioma MAY manter suas cores próprias, com as regras do
-  FR-028 da 001.
+- **FR-019**: O seletor de idioma MUST mostrar só as siglas PT, EN e ES em texto, lado a lado no
+  topo de todas as telas, sem bandeiras. A sigla ativa MUST ser indicada por peso e sublinhado (não
+  só por cor) e cada sigla MUST trazer o nome do idioma como dica (tooltip).
 
 **Tom e acessibilidade**
 
 - **FR-020**: Todo texto voltado à pessoa usuária MUST ter tom profissional, direto e respeitoso,
   nos três idiomas; resultados desfavoráveis MUST ser apresentados como pontos de melhoria
-  concretos, sem julgamento sobre a pessoa e sem diminutivos ou expressões infantilizadas.
+  concretos, sem julgamento sobre a pessoa e sem diminutivos ou expressões infantilizadas. Textos
+  MUST ser secos e informativos, sem voz de assistente: sem interjeições ("Opa", "Pronto!"),
+  perguntas retóricas ("Que tal...?"), convites ("Descubra...") nem exclamações.
 - **FR-021**: A interface MUST ser utilizável de 360 px de largura a telas largas, sem rolagem
   horizontal; em telas estreitas, cada nota MUST ficar imediatamente junto da sua justificativa.
 - **FR-022**: Todos os controles (abas, filtros, expansões, seleção de modo, idioma) MUST ser
@@ -222,6 +244,11 @@ ausência de decoração com uma lista de verificação.
 - **FR-023**: O redesign MUST NOT alterar notas, status, justificativas, textos de regra ou
   comportamento de idioma e privacidade definidos na feature 001; toda informação exibida hoje
   MUST continuar disponível na nova interface.
+- **FR-024**: Em telas de até 640 px, a interface MUST ter layout próprio para celular: cabeçalho em
+  uma linha (nome do app e seletor de idioma); nota geral em largura total; categorias em lista
+  (nome, nota e linha curta em cada uma); abas roláveis na horizontal; cada requisito em blocos
+  empilhados (status e tipo, depois o texto, depois o resumo); botões e linhas com área de toque de
+  pelo menos 44 px de altura.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -248,8 +275,8 @@ Esta feature não cria dados novos; reorganiza a apresentação do **Resultado d
 - **SC-003**: Para o mesmo par de textos de referência, a altura total da tela de resultado é ao
   menos 50% menor que a da interface da feature 001.
 - **SC-004**: Em revisão de todas as telas, 100% das cores usadas vêm dos tokens centrais, 100% das
-  combinações de texto e fundo atingem WCAG 2.1 AA, e não há nenhuma cor fora da paleta além das
-  duas exceções.
+  combinações de texto e fundo atingem WCAG 2.1 AA, e não há nenhuma cor fora da paleta além da
+  escala da barra de pontuação.
 - **SC-005**: Em revisão de todas as telas, há zero elementos decorativos e no máximo duas famílias
   de fonte.
 - **SC-006**: Em teste com ao menos 5 pessoas que nunca usaram o simulador, ao menos 90% iniciam a
@@ -258,6 +285,10 @@ Esta feature não cria dados novos; reorganiza a apresentação do **Resultado d
   indicado em menos de 15 segundos a partir da exibição do resultado.
 - **SC-008**: Em 360 px de largura, nenhuma tela rola na horizontal e, em 100% dos casos, cada nota
   aparece junto da sua justificativa.
+- **SC-010**: Em 375×812 (celular), o cabeçalho ocupa uma linha, a nota geral aparece sem rolar e
+  todos os botões, abas, opções do filtro e linhas de requisito têm ao menos 44 px de altura.
+- **SC-011**: Em revisão de todas as telas nos três idiomas, há zero ícones de status, selos
+  preenchidos, bandeiras e frases com voz de assistente (lista do FR-020).
 - **SC-009**: Para os mesmos textos de entrada, as notas, os status e as justificativas exibidos são
   idênticos aos da interface da feature 001 em 100% dos casos de teste.
 
@@ -296,7 +327,8 @@ Constituição v2.0.0 (`.specify/memory/constitution.md`).
   ausência de evidência continuam por requisito (FR-004, FR-005), agora mais próximos da nota
   (FR-001, SC-001, SC-002).
 - **Princípio III, Identidade Visual Sóbria e Profissional:** atendido pelos FR-013 a FR-015,
-  FR-018 e FR-019, com verificação em SC-004.
-- **Princípio IV, Clareza, Densidade e Intuitividade:** atendido pelos FR-001 a FR-012, FR-016, FR-017 e FR-020, com verificação em SC-001 a SC-003 e SC-005 a SC-008.
+  FR-018 e FR-019, com verificação em SC-004 e SC-011.
+- **Princípio IV, Clareza, Densidade e Intuitividade:** atendido pelos FR-001 a FR-012, FR-016, FR-017, FR-020 e FR-024, com verificação em SC-001 a SC-003, SC-005 a
+  SC-008, SC-010 e SC-011.
 - **Restrições de Interface:** idiomas (FR-023 e Assumptions), acessibilidade (FR-022),
   responsividade (FR-021) e justificativas no resultado principal (FR-001 a FR-005).

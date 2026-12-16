@@ -1,29 +1,17 @@
-"""Seletor de idioma com as bandeiras do Brasil, dos Estados Unidos e da Espanha (FR-028).
+"""Seletor de idioma em texto: PT, EN e ES lado a lado, sem bandeiras (FR-019 da feature 002).
 
-As bandeiras são imagens SVG do projeto (emoji de bandeira não aparece no Windows) e vêm sempre com o
-texto PT, EN e ES. O idioma ativo usa o botão primário e uma marca, para a indicação não depender só da cor.
+Cada sigla é um botão simples (`type="tertiary"`) com o nome do idioma como dica. A sigla ativa fica em
+negrito e sublinhada, por CSS gerado para a classe `st-key-lang_{código}`: a indicação não depende de cor.
 """
 
 from __future__ import annotations
-
-import base64
-from functools import cache
-from html import escape
-from pathlib import Path
 
 import streamlit as st
 
 from ats.config import UI_LANGUAGES
 from ats.i18n import t
 
-FLAGS_DIR = Path(__file__).resolve().parents[4] / "static" / "flags"
-FLAGS = {"pt_BR": ("br.svg", "PT"), "en": ("us.svg", "EN"), "es": ("es.svg", "ES")}
-
-
-@cache
-def _data_uri(filename: str) -> str:
-    raw = (FLAGS_DIR / filename).read_bytes()
-    return "data:image/svg+xml;base64," + base64.b64encode(raw).decode("ascii")
+SHORT = {"pt_BR": "PT", "en": "EN", "es": "ES"}
 
 
 def language_name(code: str) -> str:
@@ -31,10 +19,11 @@ def language_name(code: str) -> str:
     return t(f"lang.{code}", code)
 
 
-def flag_html(code: str) -> str:
-    filename, _short = FLAGS[code]
+def active_language_css(code: str) -> str:
+    selector = f".st-key-lang_{code} button"
     return (
-        f'<img class="ats-flag" src="{_data_uri(filename)}" alt="{escape(language_name(code), quote=True)}">'
+        f"<style>{selector}, {selector} p {{ font-weight: 700 !important; "
+        f"text-decoration: underline; text-underline-offset: 4px; }}</style>"
     )
 
 
@@ -44,18 +33,14 @@ def set_language(code: str) -> None:
 
 def render_language_picker() -> None:
     current = st.session_state.get("ui_language", "pt_BR")
-    _, *columns = st.columns([6, 1, 1, 1])
-    for column, code in zip(columns, UI_LANGUAGES, strict=True):
-        _filename, short = FLAGS[code]
-        active = code == current
-        with column:
-            st.markdown(f'<div class="ats-flag-wrap">{flag_html(code)}</div>', unsafe_allow_html=True)
+    st.markdown(active_language_css(current), unsafe_allow_html=True)
+    with st.container(horizontal=True, horizontal_alignment="right", gap="small", width="content"):
+        for code in UI_LANGUAGES:
             st.button(
-                f"{short} ✓" if active else short,
+                SHORT[code],
                 key=f"lang_{code}",
                 on_click=set_language,
                 args=(code,),
-                type="primary" if active else "secondary",
+                type="tertiary",
                 help=language_name(code),
-                use_container_width=True,
             )

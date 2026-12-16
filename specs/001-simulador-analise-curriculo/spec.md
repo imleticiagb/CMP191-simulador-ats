@@ -7,7 +7,7 @@
 **Status**: Draft
 
 > **Interface substituída (2026-12-16):** a User Story 4, os FR-017 (só a cor da barra), FR-018 e
-> FR-025 (só o tom), FR-021 a FR-024, FR-026, os SC-007, SC-008 e SC-013 e o
+> FR-025 (só o tom), FR-021 a FR-024, FR-026, FR-028 (bandeiras), os SC-007, SC-008 e SC-013 e o
 > `contracts/ui-contract.md` foram substituídos pela feature
 > [002-redesign-interface](../002-redesign-interface/spec.md), conforme a constituição 2.0.0.
 > O restante desta especificação continua valendo.
