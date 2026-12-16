@@ -1,0 +1,22 @@
+Vaga: Analista de Dados Júnior
+
+A equipe de inteligência de negócios procura uma pessoa para apoiar a criação de relatórios, a limpeza de bases e a comunicação de resultados para as áreas internas.
+
+Requisitos obrigatórios:
+- Graduação em curso ou concluída em Estatística, Ciência da Computação, Engenharia ou áreas afins
+- Experiência com SQL para consultas e junções
+- Conhecimento de Python para análise de dados
+- Experiência com Excel avançado (tabelas dinâmicas e PROCV)
+- Experiência com ferramentas de visualização como Power BI ou Tableau
+- Noções de estatística descritiva
+- Boa comunicação escrita para relatórios
+- Inglês intermediário para leitura de documentação
+- Disponibilidade para trabalho híbrido em São Paulo
+
+Diferenciais:
+- Conhecimento de Git
+- Experiência com computação em nuvem (AWS, GCP ou Azure)
+- Certificação em análise de dados
+- Conhecimento de modelagem de dados (modelo dimensional)
+- Experiência com metodologias ágeis (Scrum ou Kanban)
+- Espanhol básico

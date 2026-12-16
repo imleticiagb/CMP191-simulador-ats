@@ -63,8 +63,10 @@ def test_each_category_bar_has_number_and_a_justification_beside_it(analyzed):
     at = analyzed()
     md = _markdown(at)
     assert "86/100" in md
-    assert "Quanto do que a vaga pede aparece no seu currículo." in md
-    assert any("Detalhes da nota" in e.label for e in at.expander)
+    captions = " ".join(c.value for c in at.caption)
+    assert "Quanto do que a vaga pede aparece no seu currículo." in captions, "aba Categorias"
+    assert "atendidos" in md and "parciais" in md, "linha curta da categoria no painel"
+    assert "de 2 pontos" in md, "critérios com pontos na aba Categorias"
 
 
 def test_overall_score_matches_the_weighted_categories(analyzed):
@@ -79,5 +81,5 @@ def test_overall_score_matches_the_weighted_categories(analyzed):
 def test_low_categories_show_gentle_improvement_hints(analyzed):
     at = analyzed()
     md = _markdown(at)
-    assert "Como melhorar" in md
+    assert any(tab.label.startswith("Como melhorar (") for tab in at.tabs)
     assert "seção de" in md or "e-mail" in md or "período" in md

@@ -50,12 +50,12 @@ def test_privacy_notice_is_visible_before_the_analyze_button(app):
     assert at.button(key="submit").label == "Analisar"
 
 
-def test_pasting_and_analyzing_shows_score_and_one_card_per_requirement(app, read_fixture):
+def test_pasting_and_analyzing_shows_score_and_one_row_per_requirement(app, read_fixture):
     at = _fill_and_submit(app(), read_fixture)
     assert not at.exception
     md = _markdown(at)
     assert re.search(r"\d{1,3}/100", md), "nota geral no formato N/100"
-    assert md.count('class="ats-card"') >= 4
+    assert md.count('<details class="ats-row') == 4, "uma linha por requisito"
     assert "Não encontramos nenhuma evidência no currículo." in md
     assert "Nível superior ao pedido" in md
     assert "Obrigatório" in md and "Desejável" in md

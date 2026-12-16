@@ -1,0 +1,150 @@
+{
+  "document_check": {
+    "looks_like_resume": true,
+    "language": "pt"
+  },
+  "verdicts": [
+    {
+      "requirement_id": "R1",
+      "status": "atendido",
+      "evidence": [
+        "Bacharelado em Ciência da Computação, em curso, previsão de conclusão em 2026."
+      ],
+      "deduction_type": "correspondencia_exata",
+      "certainty": "alta",
+      "justification": "A vaga aceita graduação em curso em Computação, e o currículo mostra o bacharelado em andamento. Isso cumpre o requisito como está escrito."
+    },
+    {
+      "requirement_id": "R2",
+      "status": "atendido",
+      "evidence": [
+        "Consultas em SQL com junções entre tabelas de vendas e estoque."
+      ],
+      "deduction_type": "correspondencia_exata",
+      "certainty": "alta",
+      "justification": "O currículo cita consultas em SQL com junções, exatamente o que a vaga pede."
+    },
+    {
+      "requirement_id": "R3",
+      "status": "atendido",
+      "evidence": [
+        "Scripts em Python com pandas para limpeza e análise de bases."
+      ],
+      "deduction_type": "correspondencia_exata",
+      "certainty": "alta",
+      "justification": "O currículo descreve scripts em Python com pandas para análise. Pandas é a biblioteca mais usada para esse fim."
+    },
+    {
+      "requirement_id": "R4",
+      "status": "parcial",
+      "evidence": [
+        "Planilhas com tabelas dinâmicas no Excel para a equipe financeira."
+      ],
+      "deduction_type": "termo_relacionado",
+      "certainty": "media",
+      "justification": "O currículo mostra tabelas dinâmicas, uma das duas habilidades pedidas. Não há menção a PROCV, então o requisito fica parcialmente atendido."
+    },
+    {
+      "requirement_id": "R5",
+      "status": "atendido",
+      "evidence": [
+        "Painéis no Power BI para acompanhamento de metas mensais."
+      ],
+      "deduction_type": "correspondencia_exata",
+      "certainty": "alta",
+      "justification": "O currículo cita painéis no Power BI, uma das ferramentas nomeadas na vaga."
+    },
+    {
+      "requirement_id": "R6",
+      "status": "atendido",
+      "evidence": [
+        "Disciplina de Probabilidade e Estatística, com média, mediana e desvio padrão."
+      ],
+      "deduction_type": "equivalencia_contextual",
+      "certainty": "media",
+      "justification": "Média, mediana e desvio padrão são o núcleo da estatística descritiva. A disciplina citada cobre esse conteúdo."
+    },
+    {
+      "requirement_id": "R7",
+      "status": "parcial",
+      "evidence": [
+        "Relatórios semanais escritos para a diretoria comercial."
+      ],
+      "deduction_type": "equivalencia_contextual",
+      "certainty": "media",
+      "justification": "Escrever relatórios semanais para a diretoria indica prática de comunicação escrita. O currículo não traz avaliação dessa qualidade, mas a atividade é a pedida."
+    },
+    {
+      "requirement_id": "R8",
+      "status": "parcial",
+      "evidence": [
+        "Inglês técnico para leitura."
+      ],
+      "deduction_type": "termo_relacionado",
+      "certainty": "baixa",
+      "justification": "O currículo cita inglês técnico para leitura, que se aproxima do uso pedido. O nível não é informado, então não dá para confirmar o intermediário."
+    },
+    {
+      "requirement_id": "R9",
+      "status": "parcial",
+      "evidence": [
+        "São Paulo, SP"
+      ],
+      "deduction_type": "equivalencia_contextual",
+      "certainty": "media",
+      "justification": "O currículo indica moradia em São Paulo, o que facilita o regime híbrido. A disponibilidade para o híbrido não é declarada."
+    },
+    {
+      "requirement_id": "R10",
+      "status": "atendido",
+      "evidence": [
+        "Versionamento de código com Git em projetos da faculdade."
+      ],
+      "deduction_type": "correspondencia_exata",
+      "certainty": "alta",
+      "justification": "O currículo cita Git em projetos da faculdade."
+    },
+    {
+      "requirement_id": "R11",
+      "status": "nao_atendido",
+      "evidence": [],
+      "deduction_type": "sem_evidencia",
+      "certainty": "alta",
+      "justification": "Nenhum serviço de nuvem aparece no currículo."
+    },
+    {
+      "requirement_id": "R12",
+      "status": "nao_atendido",
+      "evidence": [],
+      "deduction_type": "sem_evidencia",
+      "certainty": "alta",
+      "justification": ""
+    },
+    {
+      "requirement_id": "R13",
+      "status": "nao_atendido",
+      "evidence": [],
+      "deduction_type": "sem_evidencia",
+      "certainty": "alta",
+      "justification": "O currículo não menciona modelagem de dados nem modelo dimensional."
+    },
+    {
+      "requirement_id": "R14",
+      "status": "atendido",
+      "evidence": [
+        "Participação em reuniões diárias do time, que seguia Scrum."
+      ],
+      "deduction_type": "correspondencia_exata",
+      "certainty": "alta",
+      "justification": "O currículo cita a participação num time que seguia Scrum."
+    },
+    {
+      "requirement_id": "R15",
+      "status": "nao_atendido",
+      "evidence": [],
+      "deduction_type": "sem_evidencia",
+      "certainty": "alta",
+      "justification": "O currículo não menciona espanhol."
+    }
+  ]
+}

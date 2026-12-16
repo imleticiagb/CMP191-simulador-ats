@@ -6,6 +6,12 @@
 
 **Status**: Draft
 
+> **Interface substituída (2026-12-16):** a User Story 4, os FR-017 (só a cor da barra), FR-018 e
+> FR-025 (só o tom), FR-021 a FR-024, FR-026, os SC-007, SC-008 e SC-013 e o
+> `contracts/ui-contract.md` foram substituídos pela feature
+> [002-redesign-interface](../002-redesign-interface/spec.md), conforme a constituição 2.0.0.
+> O restante desta especificação continua valendo.
+
 **Input**: User description: "Desenvolve um Simulador de Análise de Currículo. Entradas: o utilizador pode escolher entre colar o texto do currículo ou fazer o carregamento (upload) de um ficheiro PDF. Interface: tema estilizado em tons de rosa e roxo, decorações com corações, fonte 'Tropi Land' para títulos e elementos de destaque, e fonte com serifa para as informações textuais. Lógica de análise: o sistema deve realizar uma análise semântica avançada e não apenas correspondência exata de palavras-chave (exemplo: se a vaga exige "licenciatura em curso" e o currículo apresenta "licenciatura concluída", o sistema deve validar positivamente e explicar essa dedução). Resultados: apresentar a pontuação visualmente através de uma barra de progresso horizontal com gradiente de cor (laranja a verde) e uma pontuação global em destaque (ex: 85/100), dividindo a pontuação em categorias específicas (como Design, Estrutura e Conteúdo)"
 
 ## Clarifications

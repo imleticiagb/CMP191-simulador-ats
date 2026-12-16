@@ -1,6 +1,6 @@
-"""Barra de progresso segmentada em HTML/CSS (FR-017).
+"""Barra de progresso segmentada em HTML/CSS (FR-015 da feature 002).
 
-20 segmentos de 5 pontos, em gradiente de uma única cor de acento (do claro ao intenso). A nota sempre vem
+20 segmentos de 5 pontos, numa escala de uma só matiz sóbria (do claro ao escuro). A nota sempre vem
 com o valor numérico ao lado e com `role="progressbar"`: a informação nunca depende só da cor.
 Esta é a única exceção de cor do Princípio III (escala de dados), usada só aqui.
 """
@@ -43,7 +43,7 @@ def render_score_bar(
         )
 
     filled = filled_segments(value)
-    colors = tokens.accent_segment_colors()
+    colors = tokens.bar_segment_colors()
     segments = "".join(
         f'<span class="ats-seg on" style="background:{colors[i]}"></span>'
         if i < filled

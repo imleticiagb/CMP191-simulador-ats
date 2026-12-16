@@ -1,7 +1,8 @@
-"""Princípio III e SC-007: nenhuma cor fora dos tokens, e contraste legível nos pares de texto e fundo."""
+"""Princípio III (constituição 2.0.0): só neutros e um acento sóbrio, cores centralizadas e contraste AA."""
 
 from __future__ import annotations
 
+import colorsys
 import re
 import tomllib
 from pathlib import Path
@@ -9,19 +10,23 @@ from urllib.parse import unquote
 
 import pytest
 
-from ats.analysis.llm_client import FakeLlmClient
 from ats.ui import tokens
-from ats.ui.components.hearts import heart_data_uri, heart_svg, hearts_row
 from ats.ui.components.score_bar import render_score_bar
 from ats.ui.theme import build_css
 
 ROOT = Path(__file__).parent.parent.parent
 HEX = re.compile(r"#[0-9A-Fa-f]{6}\b")
 ALLOWED = tokens.allowed_colors()
+ACCENT_NAMES = {"accent", "accent_soft"}
 
 
 def _colors(text: str) -> set[str]:
     return {c.upper() for c in HEX.findall(unquote(text))}
+
+
+def _hls(color: str) -> tuple[float, float, float]:
+    r, g, b = (v / 255 for v in tokens.hex_to_rgb(color))
+    return colorsys.rgb_to_hls(r, g, b)
 
 
 def test_generated_css_uses_only_token_colors():
@@ -29,8 +34,7 @@ def test_generated_css_uses_only_token_colors():
 
 
 def test_generated_html_pieces_use_only_token_colors():
-    pieces = [render_score_bar(60, "x"), heart_svg(), hearts_row(), heart_data_uri()]
-    for piece in pieces:
+    for piece in (render_score_bar(60, "x"), render_score_bar(None, "x", not_evaluated_text="n")):
         assert _colors(piece) <= ALLOWED
 
 
@@ -49,15 +53,21 @@ def test_no_hex_colors_in_source_outside_tokens():
     assert not offenders, offenders
 
 
-def test_only_pink_and_purple_are_identity_colors():
+def test_identity_colors_are_neutrals_plus_one_accent_hue():
     for name, value in tokens.IDENTITY_COLORS.items():
-        r, g, b = tokens.hex_to_rgb(value)
-        if name in ("white", "ink"):
+        if name in ACCENT_NAMES:
             continue
-        assert name.startswith(("pink_", "purple_")), name
-        # rosa: vermelho domina o verde; roxo: azul domina o verde
-        assert g < r or g < b, f"{name} não parece rosa ou roxo"
-    assert set(tokens.IDENTITY_COLORS) >= {"pink_500", "purple_700", "ink"}
+        rgb = tokens.hex_to_rgb(value)
+        chroma = (max(rgb) - min(rgb)) / 255  # a saturação HLS exagera tons muito claros, como o creme
+        assert chroma <= 0.10, f"{name} ({value}) não é neutra: croma {chroma:.2f}"
+    hues = [_hls(tokens.IDENTITY_COLORS[n])[0] * 360 for n in ACCENT_NAMES]
+    assert max(hues) - min(hues) <= 10, "acento e acento suave devem ter a mesma matiz"
+    assert {"paper", "surface", "ink", "accent"} <= set(tokens.IDENTITY_COLORS)
+
+
+def test_score_bar_scale_uses_the_accent_hue():
+    for color in (tokens.BAR_LIGHT, tokens.BAR_DEEP):
+        assert abs(_hls(color)[0] - _hls(tokens.ACCENT)[0]) * 360 <= 10
 
 
 @pytest.mark.parametrize(("fg", "bg"), tokens.TEXT_BACKGROUND_PAIRS)
@@ -65,9 +75,14 @@ def test_text_and_background_pairs_have_contrast_of_at_least_4_5(fg, bg):
     assert tokens.contrast_ratio(fg, bg) >= 4.5, (fg, bg)
 
 
-def test_accent_gradient_goes_from_light_to_deep():
-    colors = tokens.accent_segment_colors()
+@pytest.mark.parametrize(("fg", "bg"), tokens.NON_TEXT_PAIRS)
+def test_borders_and_bar_segments_have_contrast_of_at_least_3(fg, bg):
+    assert tokens.contrast_ratio(fg, bg) >= 3.0, (fg, bg)
+
+
+def test_bar_scale_goes_from_light_to_deep():
+    colors = tokens.bar_segment_colors()
     assert len(colors) == 20 == tokens.BAR_SEGMENTS
+    assert colors[0] == tokens.BAR_LIGHT and colors[-1] == tokens.BAR_DEEP
     lum = [tokens._luminance(c) for c in colors]
-    assert lum == sorted(lum, reverse=True), "cada segmento é mais intenso que o anterior"
-    assert FakeLlmClient  # importado só para garantir que os módulos carregam juntos
+    assert lum == sorted(lum, reverse=True), "cada segmento é mais escuro que o anterior"

@@ -1,0 +1,113 @@
+{
+  "document_check": {
+    "looks_like_job_posting": true,
+    "language": "pt"
+  },
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Graduação em curso ou concluída em Estatística, Computação, Engenharia ou afins",
+      "kind": "formacao",
+      "importance": "obrigatorio",
+      "source_excerpt": "Graduação em curso ou concluída em Estatística, Computação, Engenharia ou afins"
+    },
+    {
+      "id": "R2",
+      "text": "Experiência com SQL para consultas e junções",
+      "kind": "habilidade_tecnica",
+      "importance": "obrigatorio",
+      "source_excerpt": "Experiência com SQL para consultas e junções"
+    },
+    {
+      "id": "R3",
+      "text": "Conhecimento de Python para análise de dados",
+      "kind": "habilidade_tecnica",
+      "importance": "obrigatorio",
+      "source_excerpt": "Conhecimento de Python para análise de dados"
+    },
+    {
+      "id": "R4",
+      "text": "Excel avançado (tabelas dinâmicas e PROCV)",
+      "kind": "habilidade_tecnica",
+      "importance": "obrigatorio",
+      "source_excerpt": "Excel avançado (tabelas dinâmicas e PROCV)"
+    },
+    {
+      "id": "R5",
+      "text": "Ferramentas de visualização como Power BI ou Tableau",
+      "kind": "habilidade_tecnica",
+      "importance": "obrigatorio",
+      "source_excerpt": "Ferramentas de visualização como Power BI ou Tableau"
+    },
+    {
+      "id": "R6",
+      "text": "Noções de estatística descritiva",
+      "kind": "formacao",
+      "importance": "obrigatorio",
+      "source_excerpt": "Noções de estatística descritiva"
+    },
+    {
+      "id": "R7",
+      "text": "Boa comunicação escrita para relatórios",
+      "kind": "habilidade_comportamental",
+      "importance": "obrigatorio",
+      "source_excerpt": "Boa comunicação escrita para relatórios"
+    },
+    {
+      "id": "R8",
+      "text": "Inglês intermediário para leitura de documentação",
+      "kind": "idioma",
+      "importance": "obrigatorio",
+      "source_excerpt": "Inglês intermediário para leitura de documentação"
+    },
+    {
+      "id": "R9",
+      "text": "Disponibilidade para trabalho híbrido em São Paulo",
+      "kind": "outro",
+      "importance": "obrigatorio",
+      "source_excerpt": "Disponibilidade para trabalho híbrido em São Paulo"
+    },
+    {
+      "id": "R10",
+      "text": "Conhecimento de Git",
+      "kind": "habilidade_tecnica",
+      "importance": "desejavel",
+      "source_excerpt": "Conhecimento de Git"
+    },
+    {
+      "id": "R11",
+      "text": "Experiência com computação em nuvem (AWS, GCP ou Azure)",
+      "kind": "habilidade_tecnica",
+      "importance": "desejavel",
+      "source_excerpt": "Experiência com computação em nuvem (AWS, GCP ou Azure)"
+    },
+    {
+      "id": "R12",
+      "text": "Certificação em análise de dados",
+      "kind": "certificacao",
+      "importance": "desejavel",
+      "source_excerpt": "Certificação em análise de dados"
+    },
+    {
+      "id": "R13",
+      "text": "Modelagem de dados (modelo dimensional)",
+      "kind": "habilidade_tecnica",
+      "importance": "desejavel",
+      "source_excerpt": "Modelagem de dados (modelo dimensional)"
+    },
+    {
+      "id": "R14",
+      "text": "Metodologias ágeis (Scrum ou Kanban)",
+      "kind": "experiencia",
+      "importance": "desejavel",
+      "source_excerpt": "Metodologias ágeis (Scrum ou Kanban)"
+    },
+    {
+      "id": "R15",
+      "text": "Espanhol básico",
+      "kind": "idioma",
+      "importance": "desejavel",
+      "source_excerpt": "Espanhol básico"
+    }
+  ]
+}

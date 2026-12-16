@@ -15,12 +15,11 @@ from ats.analysis.translate import get_translation, missing_items
 from ats.domain.errors import AnalysisError, TextTooShort
 from ats.i18n import t
 from ats.ingest.pdf_reader import PdfContent, read_pdf
-from ats.ui.components.hearts import hearts_row
 from ats.ui.components.language_picker import render_language_picker
 from ats.ui.components.result_view import render_result
 from ats.ui.theme import inject_base_css
 
-st.set_page_config(page_title="Simulador de ATS", page_icon="💗", layout="centered")
+st.set_page_config(page_title="Simulador de ATS", layout="wide")
 
 
 def init_state() -> None:
@@ -55,6 +54,7 @@ def reset_analysis() -> None:
             "translations": {},
             "current_result": None,
             "last_error": None,
+            "req_filter": "all",
             "uploader_nonce": st.session_state.get("uploader_nonce", 0) + 1,
         }
     )
@@ -81,7 +81,7 @@ def load_pdf(uploaded) -> PdfContent:
 
 def header() -> None:
     st.markdown(
-        f'<div class="ats-hero">{hearts_row()}<h1>{t("app.title")}</h1><p>{t("app.subtitle")}</p></div>',
+        f'<div class="ats-hero"><h1>{t("app.title")}</h1><p>{t("app.subtitle")}</p></div>',
         unsafe_allow_html=True,
     )
 
@@ -199,6 +199,10 @@ def result_stage() -> None:
         st.session_state["stage"] = "input"
         st.rerun()
     lang = st.session_state["ui_language"]
+    _, action = st.columns([5, 1])
+    action.button(
+        t("app.new_analysis"), key="new_analysis", on_click=reset_analysis, use_container_width=True
+    )
     bundle = None
     if lang != "pt_BR":
         try:
@@ -209,7 +213,6 @@ def result_stage() -> None:
     render_result(result, lang, bundle.items if bundle else None)
     if lang != "pt_BR" and (bundle is None or missing_items(result, bundle)):
         st.caption(t("result.translation_missing"))
-    st.button(t("app.new_analysis"), key="new_analysis", on_click=reset_analysis)
 
 
 init_state()

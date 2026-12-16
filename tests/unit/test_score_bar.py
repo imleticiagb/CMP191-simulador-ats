@@ -31,11 +31,11 @@ def test_is_an_accessible_progressbar_with_the_number_beside_it():
     assert "85/100" in html
 
 
-def test_filled_segments_go_from_light_to_deep_accent():
+def test_filled_segments_go_from_light_to_deep():
     html = render_score_bar(100, "Geral")
     colors = re.findall(r"background:(#[0-9A-Fa-f]{6})", html)
-    assert colors == tokens.accent_segment_colors()
-    assert colors[0].upper() == tokens.ACCENT_LIGHT and colors[-1].upper() == tokens.ACCENT_DEEP
+    assert colors == tokens.bar_segment_colors()
+    assert colors[0].upper() == tokens.BAR_LIGHT and colors[-1].upper() == tokens.BAR_DEEP
 
 
 def test_only_allowed_colors_appear():

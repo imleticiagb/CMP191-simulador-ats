@@ -33,10 +33,20 @@ def test_declared_font_files_exist(config):
 
 def test_theme_fonts_and_colors_come_from_tokens(config):
     theme = config["theme"]
-    assert theme["headingFont"] == tokens.FONT_DISPLAY_NAME
-    assert theme["font"] == tokens.FONT_BODY_NAME
-    assert theme["primaryColor"].upper() == tokens.PURPLE_700
+    assert theme["base"] == "light"
+    assert theme["headingFont"] == tokens.FONT_DISPLAY_NAME == "Source Serif 4"
+    assert theme["font"] == tokens.FONT_BODY_NAME == "Inter"
+    assert theme["primaryColor"].upper() == tokens.ACCENT
+    assert theme["backgroundColor"].upper() == tokens.PAPER
+    assert theme["secondaryBackgroundColor"].upper() == tokens.SURFACE_ALT
     assert theme["textColor"].upper() == tokens.INK
+    assert theme["borderColor"].upper() == tokens.LINE
+    assert theme["baseRadius"] == "small"
+
+
+def test_old_fonts_are_gone(config):
+    text = CONFIG.read_text(encoding="utf-8") + build_css()
+    assert "Tropi Land" not in text and "Lora" not in text
 
 
 def test_config_is_in_sync_with_the_sync_script():
@@ -52,6 +62,6 @@ def test_injected_css_declares_both_fonts_with_fallbacks():
     css = build_css()
     for name, url in FONT_URLS.items():
         assert f'font-family: "{name}"' in css and url in css
-    assert "Tropi Land" in tokens.FONT_DISPLAY and "sans-serif" in tokens.FONT_DISPLAY
-    assert "serif" in tokens.FONT_BODY and "Georgia" in tokens.FONT_BODY
+    assert "Source Serif 4" in tokens.FONT_DISPLAY and "Georgia" in tokens.FONT_DISPLAY
+    assert "Inter" in tokens.FONT_BODY and "sans-serif" in tokens.FONT_BODY
     assert "var(--font-display)" in css and "var(--font-body)" in css

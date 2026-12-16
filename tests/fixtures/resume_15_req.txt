@@ -1,0 +1,22 @@
+Ana Lima
+ana.lima@email.com | (11) 98888-1111 | São Paulo, SP
+
+Resumo
+Estudante de Ciência da Computação com experiência em análise de dados e criação de painéis para áreas de negócio.
+
+Experiência
+Estagiária de Dados, Loja Exemplo (2023 a 2025)
+Consultas em SQL com junções entre tabelas de vendas e estoque.
+Scripts em Python com pandas para limpeza e análise de bases.
+Painéis no Power BI para acompanhamento de metas mensais.
+Planilhas com tabelas dinâmicas no Excel para a equipe financeira.
+Relatórios semanais escritos para a diretoria comercial.
+Participação em reuniões diárias do time, que seguia Scrum.
+
+Formação
+Bacharelado em Ciência da Computação, em curso, previsão de conclusão em 2026.
+Disciplina de Probabilidade e Estatística, com média, mediana e desvio padrão.
+
+Habilidades
+Inglês técnico para leitura.
+Versionamento de código com Git em projetos da faculdade.

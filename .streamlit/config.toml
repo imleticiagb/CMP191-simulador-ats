@@ -5,17 +5,22 @@ enableStaticServing = true
 toolbarMode = "minimal"
 
 [theme]
-primaryColor = "#6D28D9"
-backgroundColor = "#FFF0F6"
-secondaryBackgroundColor = "#F5F0FF"
-textColor = "#2D0B55"
-font = "Lora"
-headingFont = "Tropi Land"
+base = "light"
+primaryColor = "#1F4E5A"
+backgroundColor = "#FAF7F0"
+secondaryBackgroundColor = "#F2EEE5"
+textColor = "#1C1B19"
+borderColor = "#E3DDD2"
+baseRadius = "small"
+font = "Inter"
+headingFont = "Source Serif 4"
 
 [[theme.fontFaces]]
-family = "Tropi Land"
-url = "app/static/fonts/TropiLand-Demo.ttf"
+family = "Source Serif 4"
+url = "app/static/fonts/SourceSerif4.ttf"
+weight = "200 900"
 
 [[theme.fontFaces]]
-family = "Lora"
-url = "app/static/fonts/Lora.ttf"
+family = "Inter"
+url = "app/static/fonts/Inter.ttf"
+weight = "200 900"

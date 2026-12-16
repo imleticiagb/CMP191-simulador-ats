@@ -1,34 +1,37 @@
-"""Tela de resultado: nota geral, categorias com barra e justificativa, rubrica, sugestões e requisitos."""
+"""Tela de resultado condensada (US1 da feature 002): painel-resumo e quatro abas.
+
+Abas: Requisitos (linhas compactas filtráveis), Categorias (critérios de cada categoria), Como melhorar
+(sugestões) e Como calculamos (fórmula, pesos e regras). Nada aqui muda a nota: só reorganiza o resultado.
+"""
 
 from __future__ import annotations
 
 from collections.abc import Mapping
-from html import escape
 
 import streamlit as st
 
-from ats.analysis.scoring import WEIGHTS_ALL, WEIGHTS_CONTENT_ONLY, WEIGHTS_NO_DESIGN, weights_for
-from ats.domain.models import AnalysisResult, CategoryScore, CriterionResult, Hint
+from ats.domain.models import AnalysisResult, Hint
 from ats.i18n import t
-from ats.ui.components.hearts import hearts_row
-from ats.ui.components.requirement_card import render_requirement_card
-from ats.ui.components.score_bar import render_score_bar
+from ats.ui.components.requirement_row import render_requirement_rows
+from ats.ui.components.summary_panel import render_summary_panel
+from ats.ui.view_models import (
+    build_category_summaries,
+    build_requirement_rows,
+    count_statuses,
+    explain_criterion,
+    number,
+    weights_text,
+)
 
-
-def _number(value: float, lang: str) -> str:
-    text = str(int(value)) if float(value).is_integer() else f"{value:.1f}"
-    return text.replace(".", ",") if lang != "en" else text
-
-
-def explain_criterion(criterion: CriterionResult, lang: str) -> str:
-    """Frase que explica um critério, por chave de modelo de texto (nunca escrita pelo modelo de IA)."""
-    params = dict(criterion.explanation_params)
-    if criterion.explanation_key == "criterion.requirement":
-        params["importance"] = t(f"importance.{params['importance']}", lang)
-        params["status"] = t(f"status.{params['status']}", lang)
-        params["earned"] = _number(criterion.points_earned, lang)
-        params["max"] = _number(criterion.points_max, lang)
-    return t(criterion.explanation_key, lang, **params)
+FILTER_OPTIONS = ("all", "atendido", "parcial", "nao_atendido")
+FILTER_KEY = "req_filter"
+# Ícones Material do Streamlit: aparecem iguais nos três status e vêm sempre com o rótulo em texto
+FILTER_ICONS = {
+    "all": "",
+    "atendido": ":material/check_circle: ",
+    "parcial": ":material/contrast: ",
+    "nao_atendido": ":material/cancel: ",
+}
 
 
 def resolve_hint(
@@ -49,71 +52,58 @@ def resolve_hint(
     return t(hint.key, lang, **params)
 
 
-def weights_text(result: AnalysisResult, lang: str) -> str:
-    evaluated = [c.category for c in result.categories if c.evaluated]
-    weights = weights_for(evaluated)
-    if weights is WEIGHTS_ALL:
-        return t("rubric.weights", lang, content=60, structure=25, design=15)
-    if weights is WEIGHTS_NO_DESIGN:
-        return t("rubric.weights_no_design", lang, content=70, structure=30)
-    assert weights is WEIGHTS_CONTENT_ONLY
-    return t("rubric.weights_content_only", lang, content=100)
-
-
-def render_overall_html(result: AnalysisResult, lang: str) -> str:
-    bar = render_score_bar(result.overall, t("result.overall", lang), show_head=False)
-    return (
-        f'<div class="ats-card ats-overall">{hearts_row(3)}'
-        f'<div class="ats-display">{escape(t("result.overall", lang))}</div>'
-        f'<div class="ats-score">{result.overall}/100</div>{bar}</div>'
+def _requirements_tab(result: AnalysisResult, lang: str, translations: Mapping[str, str] | None) -> None:
+    rows = build_requirement_rows(result, lang, translations)
+    counts = count_statuses(rows)
+    if st.session_state.get(FILTER_KEY) not in FILTER_OPTIONS:
+        st.session_state[FILTER_KEY] = "all"
+    choice = st.segmented_control(
+        t("filter.label", lang),
+        options=FILTER_OPTIONS,
+        format_func=lambda key: FILTER_ICONS[key] + t(f"filter.{key}", lang, count=counts.get(key)),
+        key=FILTER_KEY,
+        selection_mode="single",
+        label_visibility="collapsed",
     )
+    shown = rows if choice in (None, "all") else [r for r in rows if r.status == choice]
+    if shown:
+        st.markdown(render_requirement_rows(shown, lang), unsafe_allow_html=True)
+    else:
+        st.caption(t("filter.empty", lang))
 
 
-def render_category_html(category: CategoryScore, lang: str) -> str:
-    name = t(f"category.{category.category}", lang)
-    bar = render_score_bar(
-        category.score if category.evaluated else None,
-        name,
-        not_evaluated_text=t("category.not_evaluated", lang),
-    )
-    text = escape(t(f"category.{category.category}.desc", lang))
-    if not category.evaluated and category.not_evaluated_key:
-        text += " " + escape(t(category.not_evaluated_key, lang))
-    return f'<div class="ats-card">{bar}<p class="ats-note">{text}</p></div>'
+def _criterion_mark(earned: float, maximum: float) -> str:
+    if earned >= maximum:
+        return "✔"
+    return "◐" if earned > 0 else "✖"
 
 
-def render_result(
-    result: AnalysisResult, lang: str = "pt_BR", translations: Mapping[str, str] | None = None
-) -> None:
-    st.markdown(render_overall_html(result, lang), unsafe_allow_html=True)
-    for note in result.language_notes:
-        job = t(f"doclang.{result.job_language or 'other'}", lang)
-        resume = t(f"doclang.{result.resume_language or 'other'}", lang)
-        st.info(t(note, lang, job=job, resume=resume))
+def _categories_tab(result: AnalysisResult, lang: str) -> None:
+    columns = st.columns(max(len(result.categories), 1))
+    for column, category in zip(columns, result.categories, strict=False):
+        with column:
+            title = t(f"category.{category.category}", lang)
+            score = f"{category.score}/100" if category.evaluated else t("category.not_evaluated", lang)
+            st.markdown(f"**{title}** · {score}")
+            st.caption(t(f"category.{category.category}.desc", lang))
+            if not category.evaluated:
+                if category.not_evaluated_key:
+                    st.caption(t(category.not_evaluated_key, lang))
+                continue
+            lines = []
+            for criterion in category.criteria:
+                mark = _criterion_mark(criterion.points_earned, criterion.points_max)
+                points = t(
+                    "rubric.points",
+                    lang,
+                    earned=number(criterion.points_earned, lang),
+                    max=number(criterion.points_max, lang),
+                )
+                lines.append(f"- {mark} **{points}**: {explain_criterion(criterion, lang)}")
+            st.markdown("\n".join(lines))
 
-    st.markdown(f"### {t('result.category_scores', lang)}")
-    for category in result.categories:
-        st.markdown(render_category_html(category, lang), unsafe_allow_html=True)
-        if category.evaluated and category.criteria:
-            with st.expander(f"{t('rubric.breakdown', lang)}: {t(f'category.{category.category}', lang)}"):
-                for criterion in category.criteria:
-                    mark = "✔" if criterion.passed else ("◐" if criterion.points_earned else "✖")
-                    points = t(
-                        "rubric.points",
-                        lang,
-                        earned=_number(criterion.points_earned, lang),
-                        max=_number(criterion.points_max, lang),
-                    )
-                    st.markdown(f"- {mark} **{points}**: {explain_criterion(criterion, lang)}")
 
-    st.markdown(f"### {t('result.how_calculated', lang)}")
-    st.markdown(t("rubric.formula", lang))
-    st.markdown(weights_text(result, lang))
-    st.markdown(f"- {t('rubric.content', lang)}\n- {t('rubric.structure', lang)}")
-    if any(c.category == "design" and c.evaluated for c in result.categories):
-        st.markdown(f"- {t('rubric.design', lang)}")
-
-    st.markdown(f"### {t('result.hints', lang)}")
+def _hints_tab(result: AnalysisResult, lang: str, translations: Mapping[str, str] | None) -> None:
     if result.improvement_hints:
         st.markdown(
             "\n".join(f"- {resolve_hint(h, result, lang, translations)}" for h in result.improvement_hints)
@@ -121,10 +111,35 @@ def render_result(
     else:
         st.markdown(t("result.hints_none", lang))
 
-    st.markdown(f"### {t('result.requirements', lang)}")
-    for requirement in result.requirements:
-        verdict = result.verdict_for(requirement.id)
-        if verdict is not None:
-            st.markdown(
-                render_requirement_card(requirement, verdict, lang, translations), unsafe_allow_html=True
-            )
+
+def _rules_tab(result: AnalysisResult, lang: str) -> None:
+    st.markdown(t("rubric.formula", lang))
+    st.markdown(weights_text(result, lang))
+    rules = [t("rubric.content", lang), t("rubric.structure", lang)]
+    if any(c.category == "design" and c.evaluated for c in result.categories):
+        rules.append(t("rubric.design", lang))
+    st.markdown("\n".join(f"- {rule}" for rule in rules))
+
+
+def render_result(
+    result: AnalysisResult, lang: str = "pt_BR", translations: Mapping[str, str] | None = None
+) -> None:
+    render_summary_panel(result, build_category_summaries(result, lang), lang)
+
+    rows_count = sum(1 for r in result.requirements if result.verdict_for(r.id) is not None)
+    requirements, categories, hints, rules = st.tabs(
+        [
+            t("tab.requirements", lang, count=rows_count),
+            t("tab.categories", lang),
+            t("tab.hints", lang, count=len(result.improvement_hints)),
+            t("tab.rules", lang),
+        ]
+    )
+    with requirements:
+        _requirements_tab(result, lang, translations)
+    with categories:
+        _categories_tab(result, lang)
+    with hints:
+        _hints_tab(result, lang, translations)
+    with rules:
+        _rules_tab(result, lang)

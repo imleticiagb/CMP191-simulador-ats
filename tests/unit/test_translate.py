@@ -8,7 +8,14 @@ from ats.analysis.llm_client import FakeLlmClient
 from ats.analysis.pipeline import analyze
 from ats.analysis.translate import collect_items, get_translation, missing_items, translate_result
 from ats.domain.models import ExtractionOutput, MatchOutput, TranslationOutput
-from ats.ui.components.requirement_card import render_requirement_card
+from ats.ui.components.requirement_row import render_requirement_row
+from ats.ui.view_models import build_requirement_rows
+
+
+def _row_html(result, requirement_id: str, lang: str, items) -> str:
+    """HTML da linha compacta do requisito (substitui o cartão da feature 001, com o mesmo conteúdo)."""
+    row = next(r for r in build_requirement_rows(result, lang, items) if r.id == requirement_id)
+    return render_requirement_row(row, lang)
 
 
 @pytest.fixture
@@ -48,9 +55,9 @@ def test_missing_keys_are_reported_and_fall_back_to_portuguese(result, read_fixt
     bundle = translate_result(FakeLlmClient(translate=partial), result, "es")
     missing = missing_items(result, bundle)
     assert "R3.text" in missing
-    card = render_requirement_card(result.requirements[2], result.verdict_for("R3"), "es", bundle.items)
+    card = _row_html(result, "R3", "es", bundle.items)
     assert "Domínio de pacote Office" in card, "sem tradução, o texto original em português aparece"
-    card1 = render_requirement_card(result.requirements[0], result.verdict_for("R1"), "es", bundle.items)
+    card1 = _row_html(result, "R1", "es", bundle.items)
     assert "Licenciatura en curso" in card1
 
 
@@ -73,5 +80,5 @@ def test_portuguese_needs_no_translation(result):
 
 def test_evidence_and_numbers_are_not_touched_by_translation(result):
     bundle = translate_result(FakeLlmClient(), result, "es")
-    card = render_requirement_card(result.requirements[0], result.verdict_for("R1"), "es", bundle.items)
+    card = _row_html(result, "R1", "es", bundle.items)
     assert "Licenciatura em Pedagogia, concluída em 2022" in card

@@ -1,21 +1,30 @@
 <!--
 Sync Impact Report
-- Version change: 1.1.0 → 1.2.0
-- Bump rationale: MINOR. O Princípio I troca uma garantia inatingível ("sempre o mesmo
-  resultado") por obrigações precisas e testáveis, e acrescenta a de medir e informar a
-  variação. Nenhum princípio foi removido, e o que já cumpria a regra antiga continua cumprindo.
+- Version change: 1.2.0 → 2.0.0
+- Bump rationale: MAJOR. Os Princípios III e IV foram redefinidos de forma incompatível: a
+  identidade em rosa e roxo e a estética fofa com corações passam a ser proibidas, e uma interface
+  rosa e fofa que cumpria a versão 1.2.0 deixa de cumprir a 2.0.0.
 - Modified principles:
-  - I. Transparência Algorítmica (título mantido): determinismo delimitado à nota calculada a
-    partir dos vereditos e à repetição dentro da mesma sessão; variação dos vereditos do modelo
-    entre sessões passa a ser medida e informada; proibido guardar resultado em disco para
-    forçar a repetição.
-- Added principles: nenhum
+  - III. Paleta Estrita em Rosa e Roxo → III. Identidade Visual Sóbria e Profissional
+    (neutros preto, branco, creme e cinzas quentes, com no máximo uma cor de acento sóbria;
+    exceções da barra de pontuação e das bandeiras mantidas, a barra agora em tons sóbrios).
+  - IV. Estética Fofa e Acolhedora → IV. Clareza, Densidade e Intuitividade
+    (sem decoração; tipografia séria; resultado condensado e visível sem rolagem longa;
+    tom respeitoso e construtivo, mas profissional e direto).
 - Added sections: nenhuma
-- Removed sections: nenhuma
-- Templates/artefatos a revisar: spec.md (FR-012, SC-004) já reflete esta emenda; plan.md
-  (Constitution Check e Complexity Tracking) deixa de registrar desvio; tasks.md T021(c) e T078.
-- Deferred / TODOs: nenhum.
-- Correção de forma: removido o título H1 duplicado deixado pela emenda 1.1.0.
+- Removed sections: nenhuma (regra da fonte "Tropi Land" removida das Restrições de Interface)
+- Modified sections:
+  - Restrições de Interface e Conteúdo: sem "Tropi Land"; regra de decorativos trocada por regra
+    geral de acessibilidade; justificativas visíveis sem rolagem extensa.
+  - Fluxo de Desenvolvimento e Verificação: referência aos Princípios III e IV atualizada.
+- Artefatos dependentes:
+  - specs/001-simulador-analise-curriculo: US4, FR-021 a FR-026 e contracts/ui-contract.md
+    (tokens rosa/roxo, Tropi Land, corações) ficam superados pela feature 002 de redesign de
+    interface, a especificar em seguida. As demais regras da 001 (análise, nota, i18n,
+    privacidade) continuam valendo.
+  - .specify/templates/*: nenhuma mudança necessária (leem a constituição em tempo de execução).
+- Deferred / TODOs: especificar a feature 002 (redesign de interface) e marcar na 001 os FRs
+  superados.
 -->
 
 # Simulador de ATS Constitution
@@ -59,45 +68,50 @@ para a pessoa candidata, sem jargão técnico não explicado.
 Racional: uma nota sem justificativa não ajuda ninguém a melhorar o currículo. A dedução
 explícita é o que transforma a análise em aprendizado.
 
-### III. Paleta Estrita em Rosa e Roxo
+### III. Identidade Visual Sóbria e Profissional
 
-A interface MUST usar exclusivamente tons de rosa e roxo como cores de identidade, incluindo
-fundos, textos, bordas, botões, gráficos e ilustrações. Neutros de apoio (branco, e tons
-rosados ou arroxeados muito claros ou muito escuros) são permitidos. Nenhuma outra matiz MAY ser
-usada como cor de identidade. Estados de sucesso, aviso e erro MUST ser diferenciados por ícone,
-rótulo e variação de tom dentro da paleta, e nunca só pela cor. As cores MUST ser definidas em um
-único conjunto central de variáveis, para que nenhum componente use valores avulsos. Combinações
-de texto e fundo MUST manter contraste legível.
+A interface MUST usar como cores de identidade apenas neutros (preto ou carvão, branco, creme ou
+off-white e cinzas quentes) e, no máximo, uma única cor de acento sóbria e dessaturada, usada com
+moderação para ação principal, foco e seleção. Nenhuma outra matiz MAY ser usada como cor de
+identidade. Estados de sucesso, aviso e erro MUST ser diferenciados por ícone e rótulo, e nunca
+só pela cor; MAY usar variações discretas de tom para reforço. As cores MUST ser definidas em um
+único conjunto central de tokens, para que nenhum componente use valores avulsos. Toda
+combinação de texto e fundo MUST atingir no mínimo o contraste WCAG 2.1 AA (4,5:1 para texto
+normal, 3:1 para texto grande e elementos gráficos).
 
-Exceções (as únicas permitidas; qualquer outra cor fora de rosa e roxo continua proibida e só
-pode ser admitida por emenda desta constituição):
+Exceções (as únicas permitidas; qualquer outra cor fora da paleta continua proibida e só pode
+ser admitida por emenda desta constituição):
 
-1. **Escala de dados da barra de progresso.** A barra de progresso da pontuação MAY usar o
-   gradiente de uma única cor de acento que combine com rosa e roxo, do tom claro (nota baixa)
-   ao intenso (nota alta). O padrão é turquesa ou verde-água, e a matiz exata é definida no
-   design. Essa cor é uma escala de dados, não uma cor de identidade, e MUST NOT ser usada em
-   nenhum outro elemento. A barra MUST vir sempre acompanhada do valor numérico e da
-   justificativa, e a informação MUST NOT depender só da cor.
+1. **Escala de dados da barra de pontuação.** A barra de pontuação MAY usar uma escala de uma
+   única matiz sóbria, do tom claro (nota baixa) ao escuro (nota alta), definida no design. Essa
+   escala é de dados, não de identidade, e MUST NOT ser usada em nenhum outro elemento. A barra
+   MUST vir sempre acompanhada do valor numérico, e a informação MUST NOT depender só da cor.
 2. **Bandeiras do seletor de idioma.** As bandeiras do Brasil, dos Estados Unidos e da Espanha
    MAY manter suas cores próprias, como símbolos informativos. Cada bandeira MUST ter nome de
    idioma acessível e indicação de qual está ativa que não dependa só da cor.
 
-Racional: a identidade visual é um requisito do produto, não um detalhe. Centralizar as cores
-torna a regra verificável, e a legibilidade impede que a estética prejudique o uso. As exceções
-são enumeradas e limitadas porque uma escala de dados e bandeiras só cumprem sua função com
-cores que não são de identidade, e listá-las evita que a paleta se dilua.
+Racional: o simulador é uma ferramenta de apoio a decisões profissionais e precisa transmitir
+seriedade e confiança. Uma paleta neutra e restrita tira o foco da decoração e o põe no
+resultado. Centralizar os tokens torna a regra verificável, e o contraste mínimo impede que a
+sobriedade vire baixa legibilidade.
 
-### IV. Estética Fofa e Acolhedora
+### IV. Clareza, Densidade e Intuitividade
 
-A interface MUST ter elementos decorativos que reforcem uma estética fofa, incluindo corações
-como motivo recorrente, cantos arredondados e um tom de voz gentil nos textos. A decoração MUST
-ser puramente visual e MUST NOT esconder, distorcer ou competir com as informações de análise e
-justificativa. O tom acolhedor MUST se manter também ao comunicar resultados desfavoráveis ou
-requisitos não atendidos, tratando-os como oportunidades de melhoria e nunca como julgamento
-sobre a pessoa.
+A interface MUST NOT ter elementos puramente decorativos (corações, ilustrações, emojis
+ornamentais). A tipografia MUST ser séria e profissional, com no máximo duas famílias (uma para
+títulos e outra para texto, ou uma só) e hierarquia clara por tamanho e peso. O layout MUST
+aproveitar a largura da tela: em telas largas, a nota global, as notas por categoria e as
+justificativas MUST ficar visíveis sem rolagem longa, organizadas em colunas, abas ou tabela
+compacta, com detalhes adicionais expansíveis sob demanda. O fluxo MUST ser autoexplicativo:
+cada tela tem uma ação principal evidente, e a pessoa sabe a cada momento em que etapa está e o
+que fazer em seguida. O tom dos textos MUST ser profissional, direto e respeitoso; resultados
+desfavoráveis e requisitos não atendidos MUST ser comunicados como pontos de melhoria
+concretos, nunca como julgamento sobre a pessoa.
 
-Racional: o processo seletivo costuma gerar ansiedade. A estética e o tom reduzem a intimidação
-sem tirar o rigor da explicação.
+Racional: o principal problema da interface anterior era a dispersão: as justificativas, que são
+o valor do produto (Princípio II), ficavam longe da nota e exigiam rolagem extensa. Densidade
+bem organizada e um fluxo óbvio tornam a explicação mais fácil de usar do que a decoração
+tornava o processo agradável.
 
 ## Restrições de Interface e Conteúdo
 
@@ -106,21 +120,23 @@ sem tirar o rigor da explicação.
 - Traduções opcionais para inglês e espanhol são permitidas, escolhidas por bandeirinhas (Brasil,
   Estados Unidos e Espanha). A tradução MUST NOT alterar a pontuação, o status dos requisitos
   nem o resultado da análise.
-- A tipografia dos títulos e elementos de destaque MAY usar a fonte "Tropi Land" (versão Demo,
-  de uso pessoal). Isso vale enquanto o projeto for um trabalho acadêmico não publicado. Se for
-  publicado, a licença da fonte MUST ser revista.
-- Elementos decorativos MUST ter texto alternativo vazio ou ser marcados como decorativos, para
-  não poluir leitores de tela; as informações de análise MUST ser acessíveis por texto.
-- A interface MUST ser utilizável em telas pequenas e grandes.
-- Explicações e justificativas MUST fazer parte do resultado principal, sem ficarem escondidas
-  em telas secundárias difíceis de encontrar.
+- Fontes MUST ter licença compatível com o uso do projeto (por exemplo, SIL Open Font License)
+  e MUST ter alternativas definidas para quando não carregarem.
+- A interface MUST ser acessível: navegável por teclado, com rótulos e nomes acessíveis em todos
+  os controles, foco visível e informações de análise disponíveis como texto (nunca só em imagem
+  ou cor).
+- A interface MUST ser utilizável em telas pequenas e grandes; em telas pequenas, colunas MAY
+  virar empilhamento, mantendo a nota e as justificativas próximas.
+- Explicações e justificativas MUST fazer parte do resultado principal, próximas da nota a que
+  se referem e visíveis sem rolagem extensa, e nunca escondidas em telas secundárias difíceis de
+  encontrar.
 
 ## Fluxo de Desenvolvimento e Verificação
 
 - Toda especificação de funcionalidade (`spec.md`) MUST declarar como atende aos Princípios I e
   II, ou justificar por que não se aplica.
-- Toda mudança de interface MUST ser conferida contra os Princípios III e IV antes de ser
-  considerada concluída.
+- Toda mudança de interface MUST ser conferida contra os Princípios III (paleta, tokens e
+  contraste) e IV (sem decoração, densidade, fluxo e tom) antes de ser considerada concluída.
 - Regras de correspondência MUST ter testes que verifiquem tanto o resultado quanto a
   justificativa gerada, incluindo o caso de requisito sem evidência.
 - O plano de implementação (`plan.md`) MUST incluir uma verificação de conformidade com esta
@@ -140,4 +156,4 @@ Política de versionamento (semântico):
 Revisão de conformidade: toda revisão de especificação, plano e implementação MUST verificar a
 aderência aos princípios acima. Complexidade ou desvios MUST ser justificados por escrito.
 
-**Version**: 1.2.0 | **Ratified**: 2026-09-19 | **Last Amended**: 2026-09-19
+**Version**: 2.0.0 | **Ratified**: 2026-09-19 | **Last Amended**: 2026-12-16

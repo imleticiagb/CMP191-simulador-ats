@@ -8,8 +8,10 @@ from ats.analysis.llm_client import FakeLlmClient
 from ats.analysis.pipeline import analyze
 from ats.analysis.translate import get_translation
 from ats.domain.models import ExtractionOutput, MatchOutput
-from ats.ui.components.requirement_card import render_requirement_card
-from ats.ui.components.result_view import explain_criterion, render_overall_html, resolve_hint
+from ats.ui.components.requirement_row import render_requirement_row
+from ats.ui.components.result_view import resolve_hint
+from ats.ui.components.summary_panel import render_overall_card
+from ats.ui.view_models import build_requirement_rows, explain_criterion
 
 
 @pytest.fixture
@@ -43,10 +45,11 @@ def test_scores_and_statuses_are_identical_in_the_three_languages(setup):
     for lang in ("pt_BR", "en", "es"):
         bundle = get_translation(result, lang, translations, client)
         items = bundle.items if bundle else None
-        assert f"{result.overall}/100" in render_overall_html(result, lang)
+        assert f"{result.overall}/100" in render_overall_card(result, lang)
+        rows = {r.id: r for r in build_requirement_rows(result, lang, items)}
         for requirement in result.requirements:
             verdict = result.verdict_for(requirement.id)
-            html = render_requirement_card(requirement, verdict, lang, items)
+            html = render_requirement_row(rows[requirement.id], lang)
             assert f"status-{verdict.status}" in html
             for excerpt in verdict.evidence:
                 assert excerpt in html, "a evidência fica no idioma original"

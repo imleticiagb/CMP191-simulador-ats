@@ -19,7 +19,8 @@ CONFIG_PATH = ROOT / ".streamlit" / "config.toml"
 
 def build_config() -> str:
     faces = "\n".join(
-        f'[[theme.fontFaces]]\nfamily = "{name}"\nurl = "{url}"\n' for name, url in FONT_URLS.items()
+        f'[[theme.fontFaces]]\nfamily = "{name}"\nurl = "{url}"\nweight = "200 900"\n'
+        for name, url in FONT_URLS.items()
     )
     return f"""[server]
 enableStaticServing = true
@@ -28,10 +29,13 @@ enableStaticServing = true
 toolbarMode = "minimal"
 
 [theme]
-primaryColor = "{tk.PURPLE_700}"
-backgroundColor = "{tk.PINK_50}"
-secondaryBackgroundColor = "{tk.PURPLE_50}"
+base = "light"
+primaryColor = "{tk.ACCENT}"
+backgroundColor = "{tk.PAPER}"
+secondaryBackgroundColor = "{tk.SURFACE_ALT}"
 textColor = "{tk.INK}"
+borderColor = "{tk.LINE}"
+baseRadius = "small"
 font = "{tk.FONT_BODY_NAME}"
 headingFont = "{tk.FONT_DISPLAY_NAME}"
 
